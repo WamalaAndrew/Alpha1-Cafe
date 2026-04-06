@@ -1,0 +1,22 @@
+{
+  "name": "savanna-cafe",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.2",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.48.0",
+    "express": "^5.2.1",
+    "firebase": "^12.11.0",
+    "tsx": "^4.21.0"
+  }
+}

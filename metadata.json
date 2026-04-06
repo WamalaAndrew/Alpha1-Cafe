@@ -1,0 +1,7 @@
+{
+  "name": "Alpha1 Cafe",
+  "description": "Authentic African flavors blended with modern culinary artistry.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
