@@ -6,6 +6,7 @@
     <title>Alpha1 Cafe</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
     <style>
         :root {
             --forest-green: #2c3e50; /* Changed to a more professional dark tone */
@@ -619,77 +620,95 @@
 
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
             padding: 0 5%;
         }
 
         .menu-item {
             background: var(--white);
-            border-radius: var(--border-radius);
-            border: var(--border);
-            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 24px;
             display: flex;
-            gap: 15px;
-            box-shadow: var(--shadow);
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
             transition: var(--transition);
         }
 
         .menu-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
         }
 
         .menu-item-emoji {
             font-size: 3rem;
             background: var(--cream-bg);
-            width: 80px;
-            height: 80px;
+            width: 100%;
+            height: 200px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 10px;
+            border-radius: 12px;
             flex-shrink: 0;
         }
 
         .menu-item-info {
             flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .menu-item-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 5px;
+            align-items: center;
+            margin-bottom: 10px;
         }
 
         .menu-item-title {
+            font-family: 'Cormorant Garamond', serif;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 1.4rem;
+            color: var(--forest-green);
         }
 
         .menu-item-price {
             color: var(--flame-orange);
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 1.2rem;
+            font-family: 'Inter', sans-serif;
         }
 
         .menu-item-desc {
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             color: var(--text-light);
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            flex-grow: 1;
         }
 
         .menu-item-tags {
             display: flex;
-            gap: 5px;
+            gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 15px;
         }
 
         .tag {
-            font-size: 0.7rem;
-            padding: 2px 8px;
-            border-radius: 10px;
-            background: #eee;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #f0f0f0;
+            font-weight: 500;
+            text-transform: uppercase;
         }
 
         .tag.veg { background: #e8f5e9; color: #2e7d32; }
@@ -697,23 +716,6 @@
         .tag.gf { background: #e3f2fd; color: #1565c0; }
         .tag.new { background: #fff8e1; color: #f57f17; }
 
-        .add-to-cart-btn {
-            background: var(--cream-bg);
-            color: var(--forest-green);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 10px;
-            margin-left: auto;
-        }
-
-        .add-to-cart-btn:hover {
-            background: var(--forest-green);
-            color: var(--white);
-        }
 
         /* Gallery */
         .gallery-tabs {
@@ -1137,16 +1139,37 @@
             color: var(--text-dark);
         }
 
-        .admin-stat-icon {
-            width: 50px;
-            height: 50px;
+        .admin-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .admin-chart-card {
+            background: var(--white);
+            padding: 20px;
             border-radius: 10px;
-            background: rgba(44, 95, 45, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-chart-card h4 {
+            margin-bottom: 20px;
             color: var(--forest-green);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Modal Layout Fix */
+        .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .admin-stat-info h4 {
@@ -1308,6 +1331,13 @@
             padding: 60px 5% 20px;
         }
 
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
         .footer-col h4 {
             color: var(--golden-amber);
             margin-bottom: 20px;
@@ -1421,22 +1451,40 @@
             align-items: center;
             color: var(--forest-green);
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+        .faq-item:hover .faq-question {
+            color: var(--flame-orange);
         }
         .faq-question i {
-            transition: transform 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.9rem;
+            color: var(--text-light);
         }
         .faq-answer {
-            margin-top: 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             color: var(--text-light);
-            display: none;
-            line-height: 1.6;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .faq-item.active {
+            border-left: 4px solid var(--flame-orange);
+            padding-left: 16px;
         }
         .faq-item.active .faq-answer {
-            display: block;
+            max-height: 500px;
+            margin-top: 15px;
+            opacity: 1;
+            transform: translateY(0);
         }
         .faq-item.active .fa-chevron-down {
             transform: rotate(180deg);
+            color: var(--flame-orange);
         }
 
         .back-to-top:hover {
@@ -1468,12 +1516,25 @@
             opacity: 1;
         }
 
+        /* Global Image Rule */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
         /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
         @media (max-width: 992px) {
             .hero {
                 flex-direction: column;
                 text-align: center;
-                padding: 40px 5%;
+                padding: 60px 5%;
             }
             .hero-content {
                 padding-right: 0;
@@ -1485,26 +1546,49 @@
             .hero-btns {
                 justify-content: center;
             }
+            .hero-image {
+                justify-content: center;
+            }
+            .hero-image img {
+                max-width: 100%;
+                height: auto;
+            }
             .form-container, .order-layout {
                 grid-template-columns: 1fr;
+            }
+            .promo-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            .promo-content {
+                max-width: 100%;
+                margin-bottom: 30px;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
             }
         }
 
         @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
             .nav-links {
                 position: fixed;
                 top: 70px;
                 left: -100%;
                 width: 100%;
                 height: calc(100vh - 70px);
-                background: rgba(253, 248, 240, 0.98);
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
+                background: var(--cream-bg);
                 flex-direction: column;
                 align-items: center;
                 padding-top: 50px;
                 transition: var(--transition);
                 box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                z-index: 999;
             }
             .nav-links.active {
                 left: 0;
@@ -1523,7 +1607,8 @@
             }
             .stats-bar {
                 flex-direction: column;
-                gap: 40px;
+                gap: 30px;
+                padding: 40px 5%;
             }
             .stat-item {
                 border-right: none;
@@ -1579,6 +1664,42 @@
             .admin-user span {
                 display: none;
             }
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .footer-social {
+                justify-content: center;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-btns .btn {
+                width: 100%;
+            }
+            .promo-banner h2 {
+                font-size: 1.8rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
             .data-table th, .data-table td {
                 padding: 10px;
                 font-size: 0.85rem;
@@ -1620,15 +1741,13 @@
         <!-- Navigation -->
         <nav>
             <div class="logo" onclick="navigateTo('home')">
-                <i class="fa-solid fa-leaf"></i> Alpha1 Cafe
+                <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span>
             </div>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
                 <li><a href="#menu" class="nav-link" data-page="menu">Menu</a></li>
                 <li><a href="#gallery" class="nav-link" data-page="gallery">Gallery</a></li>
                 <li><a href="#reserve" class="nav-link" data-page="reserve">Reserve</a></li>
-                <li><a href="#profile" class="nav-link" data-page="profile">Profile</a></li>
-                <li><a href="#my-orders" class="nav-link" data-page="my-orders">My Orders</a></li>
                 <li><a href="#faq" class="nav-link" data-page="faq">FAQ</a></li>
                 <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
             </ul>
@@ -1664,23 +1783,8 @@
                 </div>
             </section>
 
-            <section class="stats-bar">
-                <div class="stat-item">
-                    <h3>12+</h3>
-                    <p>Years of Service</p>
-                </div>
-                <div class="stat-item">
-                    <h3>450+</h3>
-                    <p>Daily Guests</p>
-                </div>
-                <div class="stat-item">
-                    <h3>15k+</h3>
-                    <p>5-Star Reviews</p>
-                </div>
-                <div class="stat-item">
-                    <h3>8am - 10pm</h3>
-                    <p>Opening Hours</p>
-                </div>
+            <section class="stats-bar" id="d3-stats-container" style="padding: 50px 5%; background-color: var(--cream-bg); border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05); margin-bottom: 80px; display: flex; justify-content: center; align-items: center; min-height: 200px;">
+                <!-- D3 Visualization will be rendered here -->
             </section>
 
             <section class="featured-section">
@@ -1698,11 +1802,11 @@
 
             <section class="promo-banner">
                 <div class="promo-content">
-                    <h2>First Time Diner?</h2>
-                    <p>Use the code below for 10% off your first online order.</p>
+                    <h2>Special Offer</h2>
+                    <p id="promo-banner-text">Use the code below for a special discount on your next order.</p>
                 </div>
                 <div class="promo-action">
-                    <span class="promo-code-display">WELCOME10</span>
+                    <span class="promo-code-display" id="promo-banner-code">WELCOME10</span>
                     <button class="btn btn-primary" style="background: var(--cream-bg); color: var(--forest-green);" onclick="copyPromoCode()">Copy Code</button>
                 </div>
             </section>
@@ -1909,15 +2013,7 @@
                         </div>
                     </div>
                     <div class="map-container" style="margin-top: 20px; border-radius: 10px; overflow: hidden; height: 200px;">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.758712345678!2d32.58123456789012!3d0.3123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb1234567890%3A0x1234567890abcdef!2sKampala%2C%20Uganda!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s" 
-                            width="100%" 
-                            height="100%" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                        <div id="reserve-map" style="height: 100%; width: 100%;"></div>
                     </div>
                 </div>
             </div>
@@ -2058,25 +2154,29 @@
                 <p>Everything you need to know about Alpha1 Cafe</p>
             </div>
             <div class="faq-container" style="max-width: 800px; margin: 0 auto; padding: 20px;">
-                <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-item" onclick="toggleFAQ(this)">
                     <div class="faq-question">What are your opening hours? <i class="fa-solid fa-chevron-down"></i></div>
                     <div class="faq-answer">We are open Monday to Friday from 8:00 AM to 10:00 PM, and weekends from 9:00 AM to 11:00 PM.</div>
                 </div>
-                <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-item" onclick="toggleFAQ(this)">
                     <div class="faq-question">Do you offer vegan or gluten-free options? <i class="fa-solid fa-chevron-down"></i></div>
                     <div class="faq-answer">Yes! We have a variety of vegan and gluten-free dishes. You can filter our menu by these tags, or ask your server for recommendations.</div>
                 </div>
-                <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-item" onclick="toggleFAQ(this)">
                     <div class="faq-question">Do I need to make a reservation? <i class="fa-solid fa-chevron-down"></i></div>
                     <div class="faq-answer">While walk-ins are always welcome, we highly recommend making a reservation for dinner and weekend brunches to ensure you get a table.</div>
                 </div>
-                <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-item" onclick="toggleFAQ(this)">
                     <div class="faq-question">Do you host private events? <i class="fa-solid fa-chevron-down"></i></div>
                     <div class="faq-answer">Absolutely. We have a private dining area that can accommodate up to 40 guests. Please contact us via the Contact page for more details.</div>
                 </div>
-                <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-item" onclick="toggleFAQ(this)">
                     <div class="faq-question">Where are you located? <i class="fa-solid fa-chevron-down"></i></div>
                     <div class="faq-answer">We are located at 123 Safari Ave, Kampala. You can find a map and directions on our Contact page.</div>
+                </div>
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">How can I log in to the admin dashboard? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">To log in to the admin dashboard, please use the "Admin Login" link in the footer. Access is restricted to authorized administrators only. If you are an administrator, please sign in with your credentials.</div>
                 </div>
             </div>
         </div>
@@ -2102,14 +2202,14 @@
                         <i class="fa-solid fa-phone" style="color: var(--flame-orange);"></i>
                         <div>
                             <strong>Phone</strong>
-                            <p>+256 700 123 456</p>
+                            <p class="restaurant-phone">+256 700 123 456</p>
                         </div>
                     </div>
                     <div class="info-item">
                         <i class="fa-solid fa-envelope" style="color: var(--flame-orange);"></i>
                         <div>
                             <strong>Email</strong>
-                            <p>hello@alpha1cafe.com</p>
+                            <p class="restaurant-email">hello@alpha1cafe.com</p>
                         </div>
                     </div>
                     
@@ -2156,15 +2256,7 @@
 
             <!-- Map Section -->
             <div class="map-container" style="margin-top: 40px; border-radius: 15px; overflow: hidden; height: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.758712345678!2d32.58123456789012!3d0.3123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb1234567890%3A0x1234567890abcdef!2sKampala%2C%20Uganda!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s" 
-                    width="100%" 
-                    height="100%" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+                <div id="contact-map" style="height: 100%; width: 100%;"></div>
             </div>
             <div style="text-align: center; margin-top: 20px;">
                 <a href="https://www.google.com/maps/dir/?api=1&destination=0.3123456789012345,32.58123456789012" target="_blank" class="btn btn-outline">
@@ -2178,7 +2270,7 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="logo" style="color: white; margin-bottom: 20px;">
-                        <i class="fa-solid fa-leaf"></i> Alpha1 Cafe
+                        <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span>
                     </div>
                     <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">Authentic African flavors blended with modern culinary artistry.</p>
                     <div class="social-icons">
@@ -2195,7 +2287,7 @@
                         <li><a href="#reserve" onclick="navigateTo('reserve')">Reservations</a></li>
                         <li><a href="#contact" onclick="navigateTo('contact')">Contact Us</a></li>
                         <li><a href="#" onclick="showStaffLogin()">Staff Login</a></li>
-                        <li><a href="?admin=true">Admin Login</a></li>
+                        <li id="footer-admin-link"><a href="?admin=true">Admin Login</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -2210,8 +2302,8 @@
                     <h4>Contact</h4>
                     <ul class="footer-links">
                         <li><i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> 123 Safari Ave, Kampala</li>
-                        <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> +256 700 123 456</li>
-                        <li><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> hello@alpha1cafe.com</li>
+                        <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> <span class="restaurant-phone">+256 700 123 456</span></li>
+                        <li><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> <span class="restaurant-email">hello@alpha1cafe.com</span></li>
                     </ul>
                 </div>
             </div>
@@ -2275,7 +2367,7 @@
     <div id="staff-login-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
         <div class="admin-login">
             <div class="logo" style="justify-content: center; margin-bottom: 30px;">
-                <i class="fa-solid fa-leaf"></i> Alpha1 Cafe Staff
+                <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span> Staff
             </div>
             <form id="staff-login-form">
                 <div class="form-group">
@@ -2294,7 +2386,7 @@
     <div id="admin-login-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
         <div class="admin-login">
             <div class="logo" style="justify-content: center; margin-bottom: 30px;">
-                <i class="fa-solid fa-leaf"></i> Alpha1 Cafe Admin
+                <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span> Admin
             </div>
             <form id="admin-login-form">
                 <div class="form-group">
@@ -2304,6 +2396,7 @@
                     <input type="password" class="form-control" id="admin-password" placeholder="Enter Password" required>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="loginWithGoogle()">Sign in with Google</button>
                 <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="window.location.href='?'">Back to Site</button>
             </form>
         </div>
@@ -2313,7 +2406,7 @@
     <div id="user-login-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
         <div class="admin-login">
             <div class="logo" style="justify-content: center; margin-bottom: 30px;">
-                <i class="fa-solid fa-leaf"></i> Alpha1 Cafe Login
+                <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span> Login
             </div>
             <form id="user-login-form">
                 <div class="form-group">
@@ -2323,8 +2416,28 @@
                     <input type="password" class="form-control" id="user-password" placeholder="Enter Password" required>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <div style="margin-top: 15px; text-align: center;">
+                    <a href="#" onclick="window.showPasswordReset()">Forgot Password?</a> | 
+                    <a href="#" onclick="window.resendVerification()">Resend Verification</a>
+                </div>
+                <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="window.loginWithGoogle()">
+                    <i class="fa-brands fa-google"></i> Continue with Google
+                </button>
                 <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="window.showSignUp()">Don't have an account? Sign Up</button>
                 <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="window.location.href='?'">Back to Site</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="password-reset-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
+        <div class="admin-login">
+            <h3>Reset Password</h3>
+            <form onsubmit="window.handlePasswordReset(event)">
+                <div class="form-group">
+                    <input type="email" id="reset-email" class="form-control" placeholder="Enter Email" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Reset Email</button>
+                <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="window.location.href='?'">Back to Login</button>
             </form>
         </div>
     </div>
@@ -2333,7 +2446,7 @@
     <div id="user-signup-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
         <div class="admin-login">
             <div class="logo" style="justify-content: center; margin-bottom: 30px;">
-                <i class="fa-solid fa-leaf"></i> Alpha1 Cafe Sign Up
+                <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span> Sign Up
             </div>
             <form id="user-signup-form">
                 <div class="form-group">
@@ -2346,6 +2459,9 @@
                     <input type="password" class="form-control" id="signup-password" placeholder="Enter Password" required>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+                <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="window.loginWithGoogle()">
+                    <i class="fa-brands fa-google"></i> Continue with Google
+                </button>
                 <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="window.showUserLogin()">Already have an account? Login</button>
                 <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="window.location.href='?'">Back to Site</button>
             </form>
@@ -2356,11 +2472,10 @@
     <div id="staff-dashboard" style="display: none; min-height: 100vh; background: var(--cream-bg);">
         <nav class="staff-nav">
             <div class="logo">
-                <i class="fa-solid fa-leaf"></i> Alpha1 Staff
+                <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span> Staff
             </div>
             <div class="admin-user">
                 <span id="staff-name-display">Staff Member</span>
-                <button class="btn btn-outline" style="padding: 5px 15px; font-size: 0.8rem;" onclick="logoutStaff()">Logout</button>
             </div>
         </nav>
         <div class="admin-container">
@@ -2414,7 +2529,7 @@
     <div id="admin-dashboard" style="display: none;" class="admin-layout">
         <div class="admin-sidebar">
             <div class="admin-logo">
-                <i class="fa-solid fa-leaf"></i> Alpha1 Cafe Admin
+                <i class="fa-solid fa-leaf"></i> <span class="restaurant-name">Alpha1 Cafe</span> Admin
             </div>
             <div class="admin-nav">
                 <div class="admin-nav-item active" data-target="admin-overview">
@@ -2436,7 +2551,10 @@
                     <i class="fa-solid fa-ticket"></i> Promo Codes
                 </div>
                 <div class="admin-nav-item" data-target="admin-staff">
-                    <i class="fa-solid fa-users"></i> Staff Management
+                    <i class="fa-solid fa-user-tie"></i> Staff Management
+                </div>
+                <div class="admin-nav-item" data-target="admin-users">
+                    <i class="fa-solid fa-users"></i> Users
                 </div>
                 <div class="admin-nav-item" data-target="admin-subscribers">
                     <i class="fa-solid fa-envelope"></i> Subscribers
@@ -2444,11 +2562,11 @@
                 <div class="admin-nav-item" data-target="admin-place-order">
                     <i class="fa-solid fa-cart-plus"></i> Place Order
                 </div>
+                <div class="admin-nav-item" data-target="admin-marketing">
+                    <i class="fa-solid fa-bullhorn"></i> Marketing
+                </div>
                 <div class="admin-nav-item" data-target="admin-settings">
                     <i class="fa-solid fa-gear"></i> Settings
-                </div>
-                <div class="admin-nav-item" onclick="logoutAdmin()">
-                    <i class="fa-solid fa-right-from-bracket"></i> Logout
                 </div>
             </div>
         </div>
@@ -2482,7 +2600,29 @@
                             <div class="value" id="stat-subs">0</div>
                         </div>
                     </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="fa-solid fa-user-group"></i></div>
+                        <div class="admin-stat-info">
+                            <h4>Total Users</h4>
+                            <div class="value" id="stat-users">0</div>
+                        </div>
+                    </div>
                 </div>
+                <div class="admin-charts">
+                    <div class="admin-chart-card">
+                        <h4>Daily Sales (Last 7 Days)</h4>
+                        <div id="sales-chart" class="chart-container"></div>
+                    </div>
+                    <div class="admin-chart-card">
+                        <h4>Most Popular Dishes</h4>
+                        <div id="popular-dishes-chart" class="chart-container"></div>
+                    </div>
+                    <div class="admin-chart-card">
+                        <h4>Customer Demographics (Age Groups)</h4>
+                        <div id="demographics-chart" class="chart-container"></div>
+                    </div>
+                </div>
+
                 <h3>Recent Activity</h3>
                 <p style="color: var(--text-light); margin-top: 10px;">Select a tab on the left to manage specific areas.</p>
             </div>
@@ -2490,21 +2630,34 @@
             <!-- Orders Panel -->
             <div id="admin-orders" class="admin-panel">
                 <h3>Live Orders</h3>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Customer</th>
-                            <th>Type</th>
-                            <th>Total</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-orders-body">
-                        <!-- Populated by JS -->
-                    </tbody>
-                </table>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <select id="order-filter" class="form-control" onchange="renderAdminOrders()" style="width: auto;">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Preparing">Preparing</option>
+                    <option value="Ready">Ready</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+                <select id="order-sort" class="form-control" onchange="renderAdminOrders()" style="width: auto;">
+                    <option value="date">Sort by Date</option>
+                    <option value="total">Sort by Total</option>
+                </select>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Type</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
             </div>
 
             <!-- Admin Order Placement Panel -->
@@ -2601,7 +2754,8 @@
                             <option value="percent">%</option>
                             <option value="fixed">Fixed</option>
                         </select>
-                        <button type="submit" class="btn btn-primary">Generate</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                        <button type="button" class="btn btn-outline" onclick="generateRandomPromo()">Random</button>
                     </form>
                 </div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
@@ -2653,6 +2807,26 @@
                 </table>
             </div>
 
+            <!-- Users Panel -->
+            <div id="admin-users" class="admin-panel">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                    <h3>Registered Users</h3>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Loyalty Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
             <!-- Subscribers Panel -->
             <div id="admin-subscribers" class="admin-panel">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
@@ -2672,43 +2846,20 @@
             </div>
 
             <!-- Place Order Panel -->
-            <div id="admin-place-order" class="admin-panel">
-                <h3>Place Order</h3>
-                <form id="admin-place-order-form">
-                    <div class="form-group">
-                        <label>Customer Email/Phone</label>
-                        <input type="text" id="order-customer-info" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Menu Items</label>
-                        <select id="order-menu-items" class="form-control" multiple>
-                            <!-- Populated by JS -->
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Place Order</button>
-                </form>
+            <!-- Marketing Panel -->
+            <div id="admin-marketing" class="admin-panel">
+                <h3>Marketing & Promotions</h3>
+                <div class="form-card" style="margin-bottom: 20px;">
+                    <h4>Generate Promotional Video</h4>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Create a short promotional video using Veo showcasing the cafe's ambiance and signature dishes, suitable for social media marketing.</p>
+                    <button class="btn btn-primary" id="generate-promo-video-btn" onclick="generatePromoVideo()">Generate Video</button>
+                    <div id="promo-video-container" style="margin-top: 20px;"></div>
+                </div>
             </div>
 
             <!-- Settings Panel -->
             <div id="admin-settings" class="admin-panel">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-                    <h3>Restaurant Settings</h3>
-                </div>
-                <div class="form-card" style="max-width: 600px;">
-                    <div class="form-group">
-                        <label>Restaurant Name</label>
-                        <input type="text" class="form-control" value="Alpha1 Cafe">
-                    </div>
-                    <div class="form-group">
-                        <label>Contact Email</label>
-                        <input type="email" class="form-control" value="hello@alpha1cafe.com">
-                    </div>
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="text" class="form-control" value="+256 700 123 456">
-                    </div>
-                    <button class="btn btn-primary" onclick="showToast('Settings saved successfully!')">Save Settings</button>
-                </div>
+                <!-- Populated by JS -->
             </div>
         </div>
     </div>
@@ -2902,6 +3053,7 @@ window.state = {
     orders: [],
     staff: [],
     subscribers: [],
+    users: [],
     gallery: [],
     cart: [],
     currentPromos: [],
@@ -2930,7 +3082,12 @@ window.state = {
         { id: 2, staffId: 'ST001', date: '2026-04-06', time: '10:00 AM - 06:00 PM', role: 'Server' },
         { id: 3, staffId: 'ST001', date: '2026-04-08', time: '12:00 PM - 08:00 PM', role: 'Shift Lead' },
         { id: 4, staffId: 'ST001', date: '2026-04-09', time: '08:00 AM - 04:00 PM', role: 'Barista' }
-    ]
+    ],
+    settings: {
+        restaurantName: 'Alpha1 Cafe',
+        contactEmail: 'hello@alpha1cafe.com',
+        phoneNumber: '+256 700 123 456'
+    }
 };
 const state = window.state;
 
@@ -2958,6 +3115,12 @@ function initData() {
     state.orders = JSON.parse(localStorage.getItem('alpha1_orders')) || [];
     state.staff = JSON.parse(localStorage.getItem('alpha1_staff')) || defaultStaff;
     state.subscribers = JSON.parse(localStorage.getItem('alpha1_subscribers')) || [];
+    state.settings = JSON.parse(localStorage.getItem('alpha1_settings')) || state.settings;
+    
+    // Update UI with settings
+    document.querySelectorAll('.restaurant-name').forEach(el => el.textContent = state.settings.restaurantName);
+    document.querySelectorAll('.restaurant-phone').forEach(el => el.textContent = state.settings.phoneNumber);
+    document.querySelectorAll('.restaurant-email').forEach(el => el.textContent = state.settings.contactEmail);
     
     const defaultGallery = [
         { id: 1, cat: 'food', src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80' },
@@ -2996,6 +3159,7 @@ function saveData() {
     localStorage.setItem('alpha1_staff', JSON.stringify(state.staff));
     localStorage.setItem('alpha1_subscribers', JSON.stringify(state.subscribers));
     localStorage.setItem('alpha1_gallery', JSON.stringify(state.gallery));
+    localStorage.setItem('alpha1_settings', JSON.stringify(state.settings));
 }
 
 // Utility Functions
@@ -3054,12 +3218,23 @@ function navigateTo(pageId) {
     }
 }
 
+function showAdminDashboard() {
+    document.getElementById('app-container').style.display = 'none';
+    document.getElementById('admin-dashboard').style.display = 'grid';
+    renderAdminDashboard();
+}
+window.showAdminDashboard = showAdminDashboard;
+
 // Handle URL routing
 function handleRouting() {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('admin') === 'true') {
-        document.getElementById('app-container').style.display = 'none';
-        document.getElementById('admin-login-container').style.display = 'block';
+        if (state.user && state.user.role === 'admin') {
+            showAdminDashboard();
+        } else {
+            document.getElementById('app-container').style.display = 'none';
+            document.getElementById('admin-login-container').style.display = 'block';
+        }
         return;
     }
 
@@ -3156,8 +3331,13 @@ function renderMyOrders() {
     const list = document.getElementById('my-orders-list');
     if (!list) return;
     
-    let myOrderIds = JSON.parse(localStorage.getItem('alpha1_my_orders')) || [];
-    let myOrders = state.orders.filter(o => myOrderIds.includes(o.id));
+    let myOrders = [];
+    if (state.user) {
+        myOrders = state.orders.filter(o => o.customerInfo === state.user.email || o.email === state.user.email);
+    } else {
+        let myOrderIds = JSON.parse(localStorage.getItem('alpha1_my_orders')) || [];
+        myOrders = state.orders.filter(o => myOrderIds.includes(o.id));
+    }
     
     // Apply date filters
     const dateFrom = document.getElementById('my-orders-date-from')?.value;
@@ -3285,13 +3465,22 @@ function renderMenu(category = 'all', searchQuery = '') {
     }
     
     if (searchQuery) {
-        filtered = filtered.filter(item => 
-            fuzzyMatch(searchQuery, item.name) || 
-            fuzzyMatch(searchQuery, item.desc) ||
-            fuzzyMatch(searchQuery, item.category) ||
-            (item.tags && item.tags.some(tag => fuzzyMatch(searchQuery, tag))) ||
-            (item.allergens && item.allergens.some(alg => fuzzyMatch(searchQuery, alg)))
-        );
+        if (window.Fuse) {
+            const fuse = new window.Fuse(filtered, {
+                keys: ['name', 'desc', 'category', 'tags', 'allergens'],
+                threshold: 0.4,
+                distance: 100
+            });
+            filtered = fuse.search(searchQuery).map(result => result.item);
+        } else {
+            filtered = filtered.filter(item => 
+                fuzzyMatch(searchQuery, item.name) || 
+                fuzzyMatch(searchQuery, item.desc) ||
+                fuzzyMatch(searchQuery, item.category) ||
+                (item.tags && item.tags.some(tag => fuzzyMatch(searchQuery, tag))) ||
+                (item.allergens && item.allergens.some(alg => fuzzyMatch(searchQuery, alg)))
+            );
+        }
     }
     
     const generateHTML = (items, isOrderPage = false) => items.map(item => {
@@ -3312,17 +3501,41 @@ function renderMenu(category = 'all', searchQuery = '') {
                 <div class="menu-item-desc">${item.desc}</div>
                 <div class="menu-item-tags">
                     ${item.tags.map(tag => `<span class="tag ${tag}">${tag.toUpperCase()}</span>`).join('')}
-                    ${item.allergens.length ? `<span class="tag" style="background:#f5f5f5" title="Allergens: ${item.allergens.join(', ')}">⚠️ Contains: ${item.allergens.join(', ')}</span>` : ''}
+                    ${item.allergens.length ? `<span class="tag" style="background:#f5f5f5" title="Allergens: ${item.allergens.join(', ')}">⚠️ ${item.allergens.join(', ')}</span>` : ''}
                 </div>
-                <button class="add-to-cart-btn" onclick="openAddToCartModal(${item.id})" title="Add to Cart">
-                    <i class="fa-solid fa-plus"></i>
-                </button>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.9rem; border-radius: 8px;" onclick="shareItem('${item.name}', '${item.desc}')">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                    <button class="btn btn-primary" style="flex: 3; padding: 10px; font-size: 0.9rem; border-radius: 8px;" onclick="openAddToCartModal(${item.id})">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
             </div>
         </div>
     `}).join('');
 
-    if (grid) grid.innerHTML = generateHTML(filtered);
+    if (category === 'all' && !searchQuery) {
+        if (grid) grid.innerHTML = generateHTML(filtered);
+    } else {
+        if (grid) grid.innerHTML = generateHTML(filtered);
+    }
+    
     if (orderGrid && category === 'all' && !searchQuery) orderGrid.innerHTML = generateHTML(state.menu, true);
+}
+
+function shareItem(title, text) {
+    if (navigator.share) {
+        navigator.share({
+            title: title,
+            text: `Check out ${title} at Alpha1 Cafe: ${text}`,
+            url: window.location.href
+        }).catch(console.error);
+    } else {
+        // Fallback
+        const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out ${title} at Alpha1 Cafe!`)}&url=${encodeURIComponent(window.location.href)}`;
+        window.open(shareUrl, '_blank');
+    }
 }
 
 // UI Rendering - Gallery
@@ -3340,11 +3553,16 @@ function renderGallery(filter = 'all') {
             : `<img src="${p.src}" alt="Gallery Image" loading="lazy" referrerpolicy="no-referrer">`;
             
         return `
-        <div class="gallery-item fade-in-up" onclick="openModal('${p.src.replace('400/400', '800/800')}')">
-            ${mediaHtml}
-            <div class="gallery-overlay">
-                <i class="fa-solid fa-magnifying-glass-plus"></i>
+        <div class="gallery-item fade-in-up">
+            <div onclick="openModal('${p.src.replace('400/400', '800/800')}')" style="cursor: zoom-in; height: 100%;">
+                ${mediaHtml}
+                <div class="gallery-overlay">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </div>
             </div>
+            <button class="btn btn-outline" style="position: absolute; bottom: 10px; right: 10px; z-index: 10; padding: 5px 10px; font-size: 0.8rem; background: rgba(255,255,255,0.8); border: none; color: #333;" onclick="event.stopPropagation(); shareItem('Alpha1 Cafe Gallery', 'Check out this amazing photo from Alpha1 Cafe!')">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
         </div>
     `}).join('');
 }
@@ -3552,6 +3770,15 @@ function calculateTotals() {
 }
 
 function submitOrder() {
+    if (!state.user) {
+        showToast('Please sign in to place an order', 'error');
+        showUserLogin();
+        return;
+    }
+    if (!state.user.emailVerified) {
+        showToast('Please verify your email to place an order.', 'error');
+        return;
+    }
     if (state.cart.length === 0) {
         showToast('Your cart is empty', 'error');
         return;
@@ -3587,17 +3814,42 @@ function submitOrder() {
         total: total,
         payment: state.paymentMethod,
         status: 'Pending',
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
+        customerInfo: state.user ? state.user.email : name,
+        userId: (state.user && state.user.uid) ? state.user.uid : null
     };
     
     state.orders.unshift(newOrder);
     
-    // Add loyalty points (1 point per $1 spent)
-    if (state.user && state.user.email === newOrder.email) {
-        state.user.loyaltyPoints = (state.user.loyaltyPoints || 0) + Math.floor(newOrder.total);
+    // Save to Firestore if available
+    if (window.db) {
+        window.setDoc(window.doc(window.db, 'orders', newOrder.id), newOrder).catch(err => console.error("Error saving order to Firestore:", err));
+        
+        // Send confirmation email
+        fetch('/api/send-confirmation', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: newOrder.customerInfo, orderId: newOrder.id })
+        }).catch(err => console.error("Error sending confirmation email:", err));
+        
+        // Add loyalty points (1 point per $1 spent)
+        if (state.user) {
+            const pointsEarned = Math.floor(newOrder.total);
+            const userRef = window.doc(window.db, 'users', state.user.uid);
+            // We'll update the user's points in Firestore. To keep it simple, we can just fetch and update, or use state.user.loyaltyPoints
+            state.user.loyaltyPoints = (state.user.loyaltyPoints || 0) + pointsEarned;
+            localStorage.setItem('alpha1_user', JSON.stringify(state.user));
+            window.setDoc(userRef, { loyaltyPoints: state.user.loyaltyPoints }, { merge: true }).catch(err => console.error("Error updating loyalty points:", err));
+        }
+    } else {
+        // Add loyalty points (1 point per $1 spent) locally
+        if (state.user) {
+            state.user.loyaltyPoints = (state.user.loyaltyPoints || 0) + Math.floor(newOrder.total);
+            localStorage.setItem('alpha1_user', JSON.stringify(state.user));
+        }
     }
     
-    // Save to my orders
+    // Save to my orders locally as fallback
     let myOrders = JSON.parse(localStorage.getItem('alpha1_my_orders')) || [];
     myOrders.unshift(newOrder.id);
     localStorage.setItem('alpha1_my_orders', JSON.stringify(myOrders));
@@ -3673,19 +3925,73 @@ function logoutAdmin() {
     document.getElementById('admin-password').value = '';
 }
 
+function renderAdminSettings() {
+    const panel = document.getElementById('admin-settings');
+    if (!panel) return;
+    
+    panel.innerHTML = `
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+            <h3>Restaurant Settings</h3>
+        </div>
+        <div class="form-card" style="max-width: 600px;">
+            <div class="form-group">
+                <label>Restaurant Name</label>
+                <input type="text" id="settings-name" class="form-control" value="${state.settings.restaurantName}">
+            </div>
+            <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" id="settings-email" class="form-control" value="${state.settings.contactEmail}">
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="settings-phone" class="form-control" value="${state.settings.phoneNumber}">
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+    `;
+}
+
+function saveSettings() {
+    const name = document.getElementById('settings-name').value;
+    const email = document.getElementById('settings-email').value;
+    const phone = document.getElementById('settings-phone').value;
+    
+    state.settings = {
+        restaurantName: name,
+        contactEmail: email,
+        phoneNumber: phone
+    };
+    
+    saveData();
+    showToast('Settings saved successfully!');
+    
+    // Update UI elements that use these settings
+    document.querySelectorAll('.restaurant-name').forEach(el => el.textContent = name);
+    document.querySelectorAll('.restaurant-phone').forEach(el => el.textContent = phone);
+    document.querySelectorAll('.restaurant-email').forEach(el => el.textContent = email);
+}
+
 function renderAdminDashboard() {
+    if (!state.user || state.user.role !== 'admin') {
+        showToast('Access denied! Admin privileges required.', 'error');
+        return;
+    }
     // Stats
     document.getElementById('stat-orders').textContent = state.orders.length;
     document.getElementById('stat-bookings').textContent = state.bookings.length;
     document.getElementById('stat-subs').textContent = state.subscribers.length;
+    document.getElementById('stat-users').textContent = state.users.length;
     
+    renderAdminCharts();
     renderAdminOrders();
     renderAdminBookings();
     renderAdminMenu();
     renderAdminGallery();
     renderAdminPromos();
     renderAdminStaff();
+    renderAdminUsers();
     renderAdminSubscribers();
+    renderAdminSettings();
 }
 
 function renderAdminStaff() {
@@ -3700,6 +4006,20 @@ function renderAdminStaff() {
             <td>
                 <button class="action-btn btn-danger" onclick="deleteStaff(${s.id})">Remove</button>
             </td>
+        </tr>
+    `).join('');
+}
+
+function renderAdminUsers() {
+    const tbody = document.getElementById('admin-users-body');
+    if (!tbody) return;
+    
+    tbody.innerHTML = state.users.map(u => `
+        <tr>
+            <td>${u.name || 'N/A'}</td>
+            <td>${u.email || 'N/A'}</td>
+            <td><span class="status-badge status-${u.role === 'admin' ? 'ready' : 'pending'}">${u.role || 'customer'}</span></td>
+            <td>${u.loyaltyPoints || 0}</td>
         </tr>
     `).join('');
 }
@@ -3739,7 +4059,18 @@ function renderAdminOrders() {
     const tbody = document.getElementById('admin-orders-body');
     if (!tbody) return;
     
-    tbody.innerHTML = state.orders.map(o => `
+    let orders = [...state.orders];
+    
+    // Sort
+    const sortBy = document.getElementById('order-sort').value;
+    if (sortBy === 'date') orders.sort((a, b) => new Date(b.date) - new Date(a.date));
+    else if (sortBy === 'total') orders.sort((a, b) => b.total - a.total);
+    
+    // Filter
+    const filterStatus = document.getElementById('order-filter').value;
+    if (filterStatus !== 'all') orders = orders.filter(o => o.status === filterStatus);
+    
+    tbody.innerHTML = orders.map(o => `
         <tr>
             <td>#${o.id}</td>
             <td>${o.customer}</td>
@@ -3766,11 +4097,15 @@ function viewOrderDetails(id) {
     
     const content = document.getElementById('admin-order-details-content');
     content.innerHTML = `
-        <div style="margin-bottom: 20px;">
-            <p><strong>Order ID:</strong> #${order.id}</p>
-            <p><strong>Customer:</strong> ${order.customer}</p>
+        <div style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+            <h4 style="margin-bottom: 10px; color: var(--forest-green);">Customer Details</h4>
+            <p><strong>Name:</strong> ${order.customer}</p>
             <p><strong>Phone:</strong> ${order.phone}</p>
             <p><strong>Address:</strong> ${order.address || 'N/A'}</p>
+        </div>
+        <div style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+            <h4 style="margin-bottom: 10px; color: var(--forest-green);">Order Summary</h4>
+            <p><strong>Order ID:</strong> #${order.id}</p>
             <p><strong>Type:</strong> ${order.type}</p>
             <p><strong>Payment:</strong> ${order.payment}</p>
             <p><strong>Date:</strong> ${new Date(order.date).toLocaleString()}</p>
@@ -3796,13 +4131,27 @@ function viewOrderDetails(id) {
     document.getElementById('admin-order-modal').style.display = 'flex';
 }
 
-function updateOrderStatus(id, status) {
-    const order = state.orders.find(o => o.id === id);
+window.updateOrderStatus = async function(id, status) {
+    const order = state.orders.find(o => o.id.toString() === id.toString());
     if (order) {
         order.status = status;
         saveData();
         renderAdminOrders();
-        renderMyOrders(); // Update user view if they are on that page
+        
+        // Update in Firestore if available
+        if (window.db) {
+            try {
+                await window.setDoc(window.doc(window.db, 'orders', id.toString()), {
+                    status: status
+                }, { merge: true });
+                showToast(`Order #${id} status updated to ${status}`);
+            } catch (error) {
+                console.error("Error updating order status in Firestore:", error);
+                showToast("Failed to sync order status to database", "error");
+            }
+        } else {
+            showToast(`Order #${id} status updated to ${status}`);
+        }
     }
 }
 
@@ -3978,7 +4327,7 @@ function renderProfile() {
         </div>
     `;
 
-    const userOrders = state.orders.filter(o => o.email === state.user.email);
+    const userOrders = state.orders.filter(o => o.customerInfo === state.user.email || o.email === state.user.email);
     ordersContent.innerHTML = userOrders.length > 0 
         ? userOrders.map(o => `
             <div class="order-item" style="border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; background: var(--white);">
@@ -4145,6 +4494,18 @@ document.getElementById('admin-menu-form').addEventListener('submit', (e) => {
     }
 });
 
+function updatePromoBanner() {
+    const bannerCode = document.getElementById('promo-banner-code');
+    const bannerText = document.getElementById('promo-banner-text');
+    if (!bannerCode || !bannerText) return;
+    
+    if (state.promos.length > 0) {
+        const latest = state.promos[0];
+        bannerCode.textContent = latest.code;
+        bannerText.textContent = `Use code ${latest.code} for ${latest.type === 'percent' ? latest.value + '%' : formatMoney(latest.value)} off!`;
+    }
+}
+
 function renderAdminPromos() {
     const tbody = document.getElementById('admin-promos-body');
     if (!tbody) return;
@@ -4158,6 +4519,8 @@ function renderAdminPromos() {
             </td>
         </tr>
     `).join('');
+    
+    updatePromoBanner();
 }
 
 function deletePromo(code) {
@@ -4169,7 +4532,8 @@ function deletePromo(code) {
 }
 
 function copyPromoCode() {
-    navigator.clipboard.writeText('WELCOME10').then(() => {
+    const code = state.promos.length > 0 ? state.promos[0].code : 'WELCOME10';
+    navigator.clipboard.writeText(code).then(() => {
         showToast('Promo code copied to clipboard!');
     });
 }
@@ -4464,16 +4828,27 @@ function setupEventListeners() {
         const type = document.getElementById('promo-type').value;
         
         if (state.promos.find(p => p.code === code)) {
-            alert('Promo code already exists!');
+            showToast('Promo code already exists!', 'error');
             return;
         }
         
-        state.promos.push({ code, value, type });
+        state.promos.unshift({ code, value, type });
         saveData();
         renderAdminPromos();
         document.getElementById('admin-promo-form').reset();
-        showToast('Promo code generated successfully!');
+        showToast('Promo code added successfully!');
     });
+
+    window.generateRandomPromo = function() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let code = 'ALPHA';
+        for (let i = 0; i < 5; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        document.getElementById('promo-code').value = code;
+        document.getElementById('promo-value').value = Math.floor(Math.random() * 20) + 5;
+        document.getElementById('promo-type').value = 'percent';
+    };
 
 
     // Check local storage for theme preference
@@ -4481,6 +4856,110 @@ function setupEventListeners() {
         document.body.classList.add('dark-mode');
     }
 }
+
+        function initMap() {
+            const location = { lat: 0.3123456789012345, lng: 32.58123456789012 };
+            const mapOptions = {
+                zoom: 15,
+                center: location,
+                disableDefaultUI: false,
+                styles: [
+                    { "featureType": "water", "elementType": "geometry", "stylers": [{ "color": "#e9e9e9" }, { "lightness": 17 }] },
+                    { "featureType": "landscape", "elementType": "geometry", "stylers": [{ "color": "#f5f5f5" }, { "lightness": 20 }] },
+                    { "featureType": "road.highway", "elementType": "geometry.fill", "stylers": [{ "color": "#ffffff" }, { "lightness": 17 }] },
+                    { "featureType": "road.highway", "elementType": "geometry.stroke", "stylers": [{ "color": "#ffffff" }, { "lightness": 29 }, { "weight": 0.2 }] },
+                    { "featureType": "road.arterial", "elementType": "geometry", "stylers": [{ "color": "#ffffff" }, { "lightness": 18 }] },
+                    { "featureType": "road.local", "elementType": "geometry", "stylers": [{ "color": "#ffffff" }, { "lightness": 16 }] },
+                    { "featureType": "poi", "elementType": "geometry", "stylers": [{ "color": "#f5f5f5" }, { "lightness": 21 }] },
+                    { "featureType": "poi.park", "elementType": "geometry", "stylers": [{ "color": "#dedede" }, { "lightness": 21 }] }
+                ]
+            };
+
+            const contactMapEl = document.getElementById("contact-map");
+            const reserveMapEl = document.getElementById("reserve-map");
+
+            if (contactMapEl) {
+                const contactMap = new google.maps.Map(contactMapEl, mapOptions);
+                new google.maps.Marker({ position: location, map: contactMap, title: "Alpha1 Cafe" });
+            }
+            if (reserveMapEl) {
+                const reserveMap = new google.maps.Map(reserveMapEl, mapOptions);
+                new google.maps.Marker({ position: location, map: reserveMap, title: "Alpha1 Cafe" });
+            }
+        }
+        window.initMap = initMap;
+
+        function renderAdminCharts() {
+            if (!window.d3) return;
+            
+            // Sales Chart
+            const salesData = [
+                {day: 'Mon', sales: 120000}, {day: 'Tue', sales: 150000}, {day: 'Wed', sales: 110000},
+                {day: 'Thu', sales: 180000}, {day: 'Fri', sales: 250000}, {day: 'Sat', sales: 320000}, {day: 'Sun', sales: 280000}
+            ];
+            renderBarChart('#sales-chart', salesData, 'day', 'sales', 'var(--forest-green)');
+
+            // Popular Dishes
+            const dishData = [
+                {name: 'Rolex', count: 45}, {name: 'Tilapia', count: 38}, {name: 'Burger', count: 32},
+                {name: 'Luwombo', count: 28}, {name: 'Mandazi', count: 25}
+            ];
+            renderBarChart('#popular-dishes-chart', dishData, 'name', 'count', 'var(--flame-orange)');
+
+            // Demographics
+            const demoData = [
+                {group: '18-24', value: 25}, {group: '25-34', value: 40}, {group: '35-44', value: 20}, {group: '45+', value: 15}
+            ];
+            renderPieChart('#demographics-chart', demoData);
+        }
+        window.renderAdminCharts = renderAdminCharts;
+
+        function renderBarChart(selector, data, xKey, yKey, color) {
+            const container = d3.select(selector);
+            if (container.empty()) return;
+            container.html('');
+            const width = container.node().clientWidth;
+            const height = container.node().clientHeight;
+            const margin = {top: 20, right: 20, bottom: 40, left: 50};
+
+            const svg = container.append('svg').attr('width', width).attr('height', height);
+            const x = d3.scaleBand().range([margin.left, width - margin.right]).domain(data.map(d => d[xKey])).padding(0.2);
+            const y = d3.scaleLinear().range([height - margin.bottom, margin.top]).domain([0, d3.max(data, d => d[yKey]) * 1.1]);
+
+            svg.append('g').attr('transform', `translate(0,${height - margin.bottom})`).call(d3.axisBottom(x));
+            svg.append('g').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5));
+
+            svg.selectAll('.bar').data(data).enter().append('rect')
+                .attr('x', d => x(d[xKey])).attr('y', d => y(d[yKey]))
+                .attr('width', x.bandwidth()).attr('height', d => height - margin.bottom - y(d[yKey]))
+                .attr('fill', color).attr('rx', 4);
+        }
+
+        function renderPieChart(selector, data) {
+            const container = d3.select(selector);
+            if (container.empty()) return;
+            container.html('');
+            const width = container.node().clientWidth;
+            const height = container.node().clientHeight;
+            const radius = Math.min(width, height) / 2 - 20;
+
+            const svg = container.append('svg').attr('width', width).attr('height', height)
+                .append('g').attr('transform', `translate(${width / 2}, ${height / 2})`);
+
+            const color = d3.scaleOrdinal().domain(data.map(d => d.group)).range(['#2c3e50', '#8c7b60', '#e8a87c', '#c0392b']);
+            const pie = d3.pie().value(d => d.value);
+            const arc = d3.arc().innerRadius(0).outerRadius(radius);
+
+            svg.selectAll('path').data(pie(data)).enter().append('path')
+                .attr('d', arc).attr('fill', d => color(d.data.group))
+                .attr('stroke', '#fff').style('stroke-width', '2px');
+
+            const legend = svg.selectAll('.legend').data(data).enter().append('g')
+                .attr('transform', (d, i) => `translate(${radius + 10}, ${i * 20 - radius / 2})`);
+
+            legend.append('rect').attr('width', 12).attr('height', 12).attr('fill', d => color(d.group));
+            legend.append('text').attr('x', 20).attr('y', 10).text(d => `${d.group} (${d.value}%)`).style('font-size', '12px');
+        }
 
 // Initialize Application
 document.addEventListener('DOMContentLoaded', () => {
@@ -4500,10 +4979,16 @@ document.addEventListener('DOMContentLoaded', () => {
     </script>
     <script type="module">
         import { GoogleGenAI } from "@google/genai";
-        import { signInWithEmailAndPassword, createUserWithEmailAndPassword, auth, db, setDoc, doc, onSnapshot, collection, query, where } from './src/auth.ts';
+        import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, auth, db, setDoc, doc, onSnapshot, collection, query, where, getDoc } from './src/auth.ts';
+        import Fuse from 'fuse.js';
 
+        window.Fuse = Fuse;
         window.signInWithEmailAndPassword = signInWithEmailAndPassword;
         window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+        window.sendEmailVerification = sendEmailVerification;
+        window.sendPasswordResetEmail = sendPasswordResetEmail;
+        window.signInWithPopup = signInWithPopup;
+        window.GoogleAuthProvider = GoogleAuthProvider;
         window.auth = auth;
         window.db = db;
         window.setDoc = setDoc;
@@ -4512,6 +4997,152 @@ document.addEventListener('DOMContentLoaded', () => {
         window.collection = collection;
         window.query = query;
         window.where = where;
+        window.getDoc = getDoc;
+
+        // Auth State Listener
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // Fetch user data from Firestore
+                try {
+                    const userDoc = await getDoc(doc(db, 'users', user.uid));
+                    let userData = { 
+                        email: user.email, 
+                        uid: user.uid, 
+                        emailVerified: user.emailVerified,
+                        name: user.displayName || 'User'
+                    };
+                    
+                    if (userDoc.exists()) {
+                        userData = { ...userData, ...userDoc.data() };
+                    }
+                    
+                    // Hardcoded admin check
+                    if (userData.email && userData.email.toLowerCase() === 'wamalaandrew632@gmail.com') {
+                        userData.role = 'admin';
+                    }
+                    
+                    state.user = userData;
+                    localStorage.setItem('alpha1_user', JSON.stringify(state.user));
+                    
+                    if (state.user.role === 'admin') {
+                        window.listenForAdminOrderUpdates();
+                        window.listenForAdminUsersUpdates();
+                    }
+                    listenForOrderUpdates();
+                } catch (error) {
+                    console.error("Error fetching user data:", error);
+                }
+            } else {
+                state.user = null;
+                localStorage.removeItem('alpha1_user');
+            }
+            renderNav();
+            renderFooter();
+        });
+
+        window.generatePromoVideo = async function() {
+            const btn = document.getElementById('generate-promo-video-btn');
+            const container = document.getElementById('promo-video-container');
+            
+            // Check for API key first
+            if (window.aistudio && !await window.aistudio.hasSelectedApiKey()) {
+                try {
+                    await window.aistudio.openSelectKey();
+                } catch (e) {
+                    console.error("Failed to open key selector:", e);
+                    return;
+                }
+            }
+
+            btn.innerText = 'Generating... (This may take a few minutes)';
+            btn.disabled = true;
+            container.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--flame-orange); margin-bottom: 15px;"></i>
+                    <p>Crafting your promotional video...</p>
+                    <p style="font-size: 0.8rem; color: var(--text-light);">This process usually takes 2-3 minutes.</p>
+                </div>
+            `;
+
+            try {
+                // Create a fresh instance to ensure we have the latest key
+                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+                
+                let operation = await ai.models.generateVideos({
+                    model: 'veo-3.1-lite-generate-preview',
+                    prompt: 'A cinematic, high-quality promotional video for a modern African cafe named Alpha1 Cafe. Showcasing elegant ambiance, warm lighting, and a close-up of a delicious, steaming cup of coffee next to a beautifully plated African dish.',
+                    config: {
+                        numberOfVideos: 1,
+                        resolution: '1080p',
+                        aspectRatio: '16:9'
+                    }
+                });
+
+                while (!operation.done) {
+                    await new Promise(resolve => setTimeout(resolve, 10000));
+                    operation = await ai.operations.getVideosOperation({operation: operation});
+                }
+
+                const downloadLink = operation.response?.generatedVideos?.[0]?.video?.uri;
+                
+                if (downloadLink) {
+                    const response = await fetch(downloadLink, {
+                        method: 'GET',
+                        headers: {
+                            'x-goog-api-key': process.env.GEMINI_API_KEY,
+                        },
+                    });
+                    
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const videoUrl = URL.createObjectURL(blob);
+                        container.innerHTML = `
+                            <video width="100%" controls style="border-radius: 10px; box-shadow: var(--shadow);">
+                                <source src="${videoUrl}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div style="margin-top: 15px; text-align: center;">
+                                <a href="${videoUrl}" download="alpha1-promo.mp4" class="btn btn-outline">Download Video</a>
+                            </div>
+                        `;
+                    } else {
+                        throw new Error('Failed to fetch video content');
+                    }
+                } else {
+                    throw new Error('No video URI returned');
+                }
+            } catch (error) {
+                console.error("Video generation error:", error);
+                let errorMessage = error.message;
+                try {
+                    const parsedError = JSON.parse(error.message);
+                    if (parsedError.error && parsedError.error.message) {
+                        errorMessage = parsedError.error.message;
+                    }
+                } catch (e) {
+                    // Not JSON, use original message
+                }
+                
+                container.innerHTML = `<p style="color: #e74c3c;">Failed to generate video: ${errorMessage}</p>`;
+                
+                if (errorMessage.includes("permission") || errorMessage.includes("403")) {
+                    container.innerHTML += `
+                        <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-dark);">
+                            This error usually means your API key doesn't have permission for the video generation model. 
+                            Please try selecting a different API key or contact support.
+                        </p>
+                    `;
+                    if (window.aistudio) {
+                        container.innerHTML += `<button class="btn btn-outline" style="margin-top: 10px; font-size: 0.8rem;" onclick="window.aistudio.openSelectKey()">Change API Key</button>`;
+                    }
+                } else if (errorMessage.includes("Requested entity was not found")) {
+                    container.innerHTML += `<p style="font-size: 0.8rem; margin-top: 10px;">Please try generating again to re-select your API key.</p>`;
+                }
+            } finally {
+                btn.innerText = 'Generate Video';
+                btn.disabled = false;
+            }
+        };
 
         window.generateMenuImage = async function() {
             const name = document.getElementById('menu-item-name').value;
@@ -4519,6 +5150,16 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!name || !desc) {
                 alert('Please enter name and description first.');
                 return;
+            }
+
+            // Check for API key first
+            if (window.aistudio && !await window.aistudio.hasSelectedApiKey()) {
+                try {
+                    await window.aistudio.openSelectKey();
+                } catch (e) {
+                    console.error("Failed to open key selector:", e);
+                    return;
+                }
             }
 
             const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
@@ -4531,11 +5172,17 @@ document.addEventListener('DOMContentLoaded', () => {
             previewContainer.innerHTML = 'Generating image...';
 
             try {
+                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
                 const response = await ai.models.generateContent({
                     model: 'gemini-2.5-flash-image',
                     contents: {
                         parts: [{ text: `Generate a high-quality, professional, appealing food image for a menu item named "${name}" with the description: "${desc}".` }],
                     },
+                    config: {
+                        imageConfig: {
+                            aspectRatio: "1:1"
+                        }
+                    }
                 });
 
                 let foundImage = false;
@@ -4554,9 +5201,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     previewContainer.innerHTML = 'Failed to generate image.';
                 }
             } catch (error) {
-                console.error(error);
-                previewContainer.innerHTML = 'Failed to generate image.';
-                alert('Failed to generate image.');
+                console.error("Image generation error:", error);
+                let errorMessage = error.message;
+                try {
+                    const parsedError = JSON.parse(error.message);
+                    if (parsedError.error && parsedError.error.message) {
+                        errorMessage = parsedError.error.message;
+                    }
+                } catch (e) {
+                    // Not JSON, use original message
+                }
+                
+                previewContainer.innerHTML = `<p style="color: #e74c3c;">Failed to generate image: ${errorMessage}</p>`;
+                if (errorMessage.includes("permission") || errorMessage.includes("403")) {
+                    previewContainer.innerHTML += `<p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-dark);">This error usually means your API key doesn't have permission for this model. Please try selecting a different API key or contact support.</p>`;
+                    if (window.aistudio) {
+                        previewContainer.innerHTML += `<button class="btn btn-outline" style="margin-top: 10px; font-size: 0.8rem;" onclick="window.aistudio.openSelectKey()">Change API Key</button>`;
+                    }
+                }
             } finally {
                 btn.innerText = 'AI Generate';
                 btn.disabled = false;
@@ -4643,16 +5305,32 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const userCredential = await window.createUserWithEmailAndPassword(window.auth, email, pwd);
                 const user = userCredential.user;
+                await window.sendEmailVerification(user);
+                const isAdminEmail = email.toLowerCase() === 'wamalaandrew632@gmail.com';
                 await window.setDoc(window.doc(window.db, 'users', user.uid), {
                     name: name,
                     email: email,
-                    role: 'customer'
+                    role: isAdminEmail ? 'admin' : 'customer',
+                    loyaltyPoints: 0
                 });
+                state.user = { email: user.email, uid: user.uid, name: name, loyaltyPoints: 0, role: isAdminEmail ? 'admin' : 'customer', emailVerified: user.emailVerified };
+                localStorage.setItem('alpha1_user', JSON.stringify(state.user));
                 document.getElementById('user-signup-container').style.display = 'none';
                 document.getElementById('app-container').style.display = 'block';
-                showToast('Account created successfully!');
+                showToast('Account created successfully! Please verify your email.');
+                renderNav();
             } catch (error) {
                 showToast('Failed to create account: ' + error.message, 'error');
+            }
+        }
+
+        function toggleFAQ(element) {
+            const isActive = element.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (!isActive) {
+                element.classList.add('active');
             }
         }
 
@@ -4662,14 +5340,99 @@ document.addEventListener('DOMContentLoaded', () => {
             const pwd = document.getElementById('user-password').value;
             try {
                 const userCredential = await window.signInWithEmailAndPassword(window.auth, email, pwd);
-                state.user = { email: userCredential.user.email, uid: userCredential.user.uid };
+                
+                // Fetch user document
+                let userData = { email: userCredential.user.email, uid: userCredential.user.uid, emailVerified: userCredential.user.emailVerified };
+                if (window.db) {
+                    const { getDoc, doc } = await import('firebase/firestore');
+                    const userDoc = await getDoc(doc(window.db, 'users', userCredential.user.uid));
+                    if (userDoc.exists()) {
+                        userData = { ...userData, ...userDoc.data() };
+                    }
+                }
+                
+                state.user = userData;
+                if (state.user.email && state.user.email.toLowerCase() === 'wamalaandrew632@gmail.com') {
+                    state.user.role = 'admin';
+                }
                 localStorage.setItem('alpha1_user', JSON.stringify(state.user));
-                document.getElementById('user-login-container').style.display = 'none';
-                document.getElementById('app-container').style.display = 'block';
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                if (state.user.role === 'admin' && urlParams.get('admin') === 'true') {
+                    showAdminDashboard();
+                } else {
+                    document.getElementById('user-login-container').style.display = 'none';
+                    document.getElementById('admin-login-container').style.display = 'none';
+                    document.getElementById('app-container').style.display = 'block';
+                }
+                
                 showToast('Welcome back!');
                 renderNav();
+                renderFooter();
+                listenForOrderUpdates();
+                if (state.user.role === 'admin') {
+                    window.listenForAdminOrderUpdates();
+                    window.listenForAdminUsersUpdates();
+                }
             } catch (error) {
                 showToast('Invalid credentials', 'error');
+            }
+        }
+
+        async function loginWithGoogle() {
+            try {
+                const provider = new window.GoogleAuthProvider();
+                const userCredential = await window.signInWithPopup(window.auth, provider);
+                const user = userCredential.user;
+                
+                let userData = { email: user.email, uid: user.uid, name: user.displayName || 'Google User', loyaltyPoints: 0 };
+                
+                if (window.db) {
+                    const { getDoc, setDoc, doc } = await import('firebase/firestore');
+                    const userDocRef = doc(window.db, 'users', user.uid);
+                    const userDoc = await getDoc(userDocRef);
+                    
+                    if (userDoc.exists()) {
+                        userData = { ...userData, ...userDoc.data() };
+                    } else {
+                        // Create new user document
+                        const isAdminEmail = userData.email.toLowerCase() === 'wamalaandrew632@gmail.com';
+                        await setDoc(userDocRef, {
+                            name: userData.name,
+                            email: userData.email,
+                            role: isAdminEmail ? 'admin' : 'customer',
+                            loyaltyPoints: 0
+                        });
+                        if (isAdminEmail) userData.role = 'admin';
+                    }
+                }
+                
+                state.user = userData;
+                if (state.user.email && state.user.email.toLowerCase() === 'wamalaandrew632@gmail.com') {
+                    state.user.role = 'admin';
+                }
+                localStorage.setItem('alpha1_user', JSON.stringify(state.user));
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                if (state.user.role === 'admin' && urlParams.get('admin') === 'true') {
+                    showAdminDashboard();
+                } else {
+                    document.getElementById('user-login-container').style.display = 'none';
+                    document.getElementById('user-signup-container').style.display = 'none';
+                    document.getElementById('admin-login-container').style.display = 'none';
+                    document.getElementById('app-container').style.display = 'block';
+                }
+                
+                showToast('Logged in successfully!');
+                renderNav();
+                renderFooter();
+                listenForOrderUpdates();
+                if (state.user.role === 'admin') {
+                    window.listenForAdminOrderUpdates();
+                    window.listenForAdminUsersUpdates();
+                }
+            } catch (error) {
+                showToast('Google Sign-In failed: ' + error.message, 'error');
             }
         }
 
@@ -4679,8 +5442,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 state.user = null;
                 localStorage.removeItem('alpha1_user');
                 document.getElementById('app-container').style.display = 'block';
-                // Hide profile/orders if open
-                document.getElementById('user-profile-page').style.display = 'none';
+                navigateTo('home');
                 showToast('Logged out successfully!');
                 renderNav();
             } catch (error) {
@@ -4747,9 +5509,10 @@ document.addEventListener('DOMContentLoaded', () => {
         function updateLoyaltyDisplay() {
             const pointsEl = document.getElementById('loyalty-points');
             const rewardsEl = document.getElementById('loyalty-rewards');
-            if (!pointsEl || !rewardsEl) return;
+            if (!pointsEl || !rewardsEl || !state.user) return;
             
-            pointsEl.innerText = state.user.loyaltyPoints;
+            const points = state.user.loyaltyPoints || 0;
+            pointsEl.innerText = points;
             
             const rewards = [
                 { points: 50, reward: 'Free Coffee', icon: 'fa-coffee' },
@@ -4761,7 +5524,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h4 style="margin-bottom: 15px;">Available Rewards</h4>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     ${rewards.map(r => `
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #eee; border-radius: 8px; ${state.user.loyaltyPoints >= r.points ? 'border-color: var(--forest-green); background: #f0fff0;' : 'opacity: 0.6;'}">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #eee; border-radius: 8px; ${points >= r.points ? 'border-color: var(--forest-green); background: #f0fff0;' : 'opacity: 0.6;'}">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <i class="fa-solid ${r.icon}" style="color: var(--forest-green);"></i>
                                 <span>${r.reward}</span>
@@ -4894,6 +5657,33 @@ document.addEventListener('DOMContentLoaded', () => {
         window.showStaffLogin = showStaffLogin;
         window.showAdminLogin = showAdminLogin;
         window.showUserLogin = showUserLogin;
+        window.showPasswordReset = function() {
+            document.getElementById('user-login-container').style.display = 'none';
+            document.getElementById('password-reset-container').style.display = 'block';
+        };
+        window.handlePasswordReset = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('reset-email').value;
+            try {
+                await window.sendPasswordResetEmail(window.auth, email);
+                alert('Password reset email sent!');
+                window.location.href = '?';
+            } catch (err) {
+                alert(err.message);
+            }
+        };
+        window.resendVerification = async function() {
+            if (!window.auth.currentUser) {
+                alert('Please login first!');
+                return;
+            }
+            try {
+                await window.sendEmailVerification(window.auth.currentUser);
+                alert('Verification email sent!');
+            } catch (err) {
+                alert(err.message);
+            }
+        };
         window.showSignUp = showSignUp;
         window.loginUser = loginUser;
         window.signUpUser = signUpUser;
@@ -4903,22 +5693,45 @@ document.addEventListener('DOMContentLoaded', () => {
         window.updateTaskStatus = updateTaskStatus;
         window.updateLoyaltyDisplay = updateLoyaltyDisplay;
         window.backToSite = backToSite;
+        window.logoutUser = logoutUser;
+        window.loginWithGoogle = loginWithGoogle;
+        window.renderNav = renderNav;
+        window.makeMeAdmin = async () => {
+            if (!window.auth.currentUser) {
+                alert('Please login first!');
+                return;
+            }
+            try {
+                await window.setDoc(window.doc(window.db, 'users', window.auth.currentUser.uid), { role: 'admin' }, { merge: true });
+                alert('You are now an admin!');
+                window.location.reload();
+            } catch (err) {
+                alert(err.message);
+            }
+        };
 
         function renderNav() {
             const navLinks = document.getElementById('nav-links');
+            if (!navLinks) return;
             const user = state.user;
             
-            // Update nav links based on auth state
-            const authLinks = user ? `
-                <li><a href="#profile" class="nav-link" data-page="profile">Profile</a></li>
-                <li><a href="#my-orders" class="nav-link" data-page="my-orders">My Orders</a></li>
-                <li><a href="#" class="nav-link" onclick="logoutUser()">Logout</a></li>
-            ` : `
-                <li><a href="#" class="nav-link" onclick="showUserLogin()">Login</a></li>
-                <li><a href="#" class="nav-link" onclick="showSignUp()">Sign Up</a></li>
-            `;
+            let authLinks = '';
+            if (user) {
+                authLinks = `
+                    <li><a href="#profile" class="nav-link" data-page="profile">Profile</a></li>
+                    <li><a href="#my-orders" class="nav-link" data-page="my-orders">My Orders</a></li>
+                `;
+                if (user.role === 'admin') {
+                    authLinks += `<li><a href="#" class="nav-link" onclick="showAdminDashboard()">Admin Dashboard</a></li>`;
+                }
+                authLinks += `<li><a href="#" class="nav-link" onclick="logoutUser()">Logout</a></li>`;
+            } else {
+                authLinks = `
+                    <li><a href="#" class="nav-link" onclick="showUserLogin()">Login</a></li>
+                    <li><a href="#" class="nav-link" onclick="showSignUp()">Sign Up</a></li>
+                `;
+            }
             
-            // Reconstruct nav links
             navLinks.innerHTML = `
                 <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
                 <li><a href="#menu" class="nav-link" data-page="menu">Menu</a></li>
@@ -4928,22 +5741,267 @@ document.addEventListener('DOMContentLoaded', () => {
                 <li><a href="#faq" class="nav-link" data-page="faq">FAQ</a></li>
                 <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
             `;
+            
+            // Re-apply active class
+            const hash = window.location.hash.replace('#', '') || 'home';
+            const activeLink = navLinks.querySelector(`.nav-link[data-page="${hash}"]`);
+            if (activeLink) {
+                navLinks.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                activeLink.classList.add('active');
+            }
+        }
+
+        function renderFooter() {
+            const adminLinkContainer = document.getElementById('footer-admin-link');
+            if (!adminLinkContainer) return;
+            
+            const user = state.user;
+            if (user && user.role === 'admin') {
+                adminLinkContainer.innerHTML = `<a href="#" onclick="showAdminDashboard()">Admin Dashboard</a>`;
+            } else {
+                adminLinkContainer.innerHTML = `<a href="?admin=true">Admin Login</a>`;
+            }
         }
 
         function listenForOrderUpdates() {
             if (!state.user) return;
             const q = window.query(window.collection(window.db, 'orders'), window.where('customerInfo', '==', state.user.email));
             window.onSnapshot(q, (snapshot) => {
+                let updated = false;
                 snapshot.docChanges().forEach((change) => {
+                    const order = change.doc.data();
+                    if (change.type === 'added') {
+                        if (!state.orders.find(o => o.id === order.id)) {
+                            state.orders.push(order);
+                            updated = true;
+                        }
+                    }
                     if (change.type === 'modified') {
-                        const order = change.doc.data();
-                        showToast(`Order status updated: ${order.status}`);
+                        const index = state.orders.findIndex(o => o.id === order.id);
+                        if (index !== -1) {
+                            state.orders[index] = order;
+                            updated = true;
+                        }
+                        showToast(`Order #${order.id} status updated: ${order.status}`);
                     }
                 });
+                if (updated && document.getElementById('page-my-orders').classList.contains('active')) {
+                    renderMyOrders();
+                }
+            });
+            
+            // Also listen for user profile updates (loyalty points)
+            const userRef = window.doc(window.db, 'users', state.user.uid);
+            window.onSnapshot(userRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const userData = docSnap.data();
+                    if (userData.loyaltyPoints !== undefined) {
+                        state.user.loyaltyPoints = userData.loyaltyPoints;
+                        localStorage.setItem('alpha1_user', JSON.stringify(state.user));
+                        if (document.getElementById('page-profile').classList.contains('active')) {
+                            renderProfile();
+                            updateLoyaltyDisplay();
+                        }
+                    }
+                }
             });
         }
+        function renderD3Stats() {
+            const container = document.getElementById('d3-stats-container');
+            if (!container || !window.d3) return;
+            
+            container.innerHTML = ''; // Clear existing
+            
+            const data = [
+                { label: 'Years of Service', value: 12, icon: '\uf017' },
+                { label: 'Daily Guests', value: 450, icon: '\uf0c0' },
+                { label: '5-Star Reviews', value: 15000, icon: '\uf005' },
+                { label: 'Opening Hours', value: 14, icon: '\uf017' }
+            ];
+            
+            const width = container.clientWidth || 800;
+            const height = 200;
+            const margin = { top: 20, right: 20, bottom: 20, left: 20 };
+            
+            const svg = d3.select('#d3-stats-container')
+                .append('svg')
+                .attr('width', '100%')
+                .attr('height', height)
+                .attr('viewBox', `0 0 ${width} ${height}`)
+                .style('max-width', '1000px');
+                
+            const itemWidth = width / data.length;
+            
+            const groups = svg.selectAll('g')
+                .data(data)
+                .enter()
+                .append('g')
+                .attr('transform', (d, i) => `translate(${i * itemWidth + itemWidth / 2}, ${height / 2})`);
+                
+            // Add icons
+            groups.append('text')
+                .attr('class', 'fa-solid')
+                .attr('text-anchor', 'middle')
+                .attr('y', -30)
+                .style('font-family', '"Font Awesome 6 Free"')
+                .style('font-weight', '900')
+                .style('font-size', '24px')
+                .style('fill', 'var(--forest-green)')
+                .text(d => d.icon);
+                
+            // Add values with animation
+            groups.append('text')
+                .attr('text-anchor', 'middle')
+                .attr('y', 10)
+                .style('font-family', 'Montserrat, sans-serif')
+                .style('font-size', '32px')
+                .style('font-weight', '700')
+                .style('fill', 'var(--text-dark)')
+                .text('0')
+                .transition()
+                .duration(2000)
+                .tween('text', function(d) {
+                    const i = d3.interpolateRound(0, d.value);
+                    return function(t) {
+                        let val = i(t);
+                        if (d.label === '5-Star Reviews') val = (val / 1000).toFixed(1) + 'k+';
+                        else if (d.label === 'Years of Service' || d.label === 'Daily Guests') val = val + '+';
+                        else if (d.label === 'Opening Hours') val = '8am - 10pm';
+                        this.textContent = val;
+                    };
+                });
+                
+            // Add labels
+            groups.append('text')
+                .attr('text-anchor', 'middle')
+                .attr('y', 40)
+                .style('font-family', 'Montserrat, sans-serif')
+                .style('font-size', '14px')
+                .style('fill', 'var(--text-light)')
+                .text(d => d.label);
+        }
+
         window.renderNav = renderNav;
+        window.listenForAdminOrderUpdates = function() {
+            if (!state.user || state.user.role !== 'admin') return;
+            const q = window.query(window.collection(window.db, 'orders'));
+            window.onSnapshot(q, (snapshot) => {
+                let updated = false;
+                snapshot.docChanges().forEach((change) => {
+                    const order = change.doc.data();
+                    if (change.type === 'added') {
+                        if (!state.orders.find(o => o.id.toString() === order.id.toString())) {
+                            state.orders.push(order);
+                            updated = true;
+                        }
+                    }
+                    if (change.type === 'modified') {
+                        const index = state.orders.findIndex(o => o.id.toString() === order.id.toString());
+                        if (index !== -1) {
+                            state.orders[index] = order;
+                            updated = true;
+                        }
+                    }
+                });
+                if (updated) {
+                    renderAdminOrders();
+                    // Update stats
+                    const totalOrders = state.orders.length;
+                    const totalRevenue = state.orders.reduce((sum, o) => sum + (o.total || 0), 0);
+                    const elOrders = document.getElementById('stat-orders');
+                    const elRevenue = document.getElementById('stat-revenue');
+                    if (elOrders) elOrders.innerText = totalOrders;
+                    if (elRevenue) elRevenue.innerText = formatMoney(totalRevenue);
+                }
+            });
+        };
+
+        window.listenForAdminUsersUpdates = function() {
+            if (!state.user || state.user.role !== 'admin') return;
+            const q = window.query(window.collection(window.db, 'users'));
+            window.onSnapshot(q, (snapshot) => {
+                let updated = false;
+                snapshot.docChanges().forEach((change) => {
+                    const user = change.doc.data();
+                    const uid = change.doc.id;
+                    const userData = { ...user, uid };
+                    
+                    if (change.type === 'added') {
+                        if (!state.users.find(u => u.uid === uid)) {
+                            state.users.push(userData);
+                            updated = true;
+                        }
+                    }
+                    if (change.type === 'modified') {
+                        const index = state.users.findIndex(u => u.uid === uid);
+                        if (index !== -1) {
+                            state.users[index] = userData;
+                            updated = true;
+                        }
+                    }
+                    if (change.type === 'removed') {
+                        const index = state.users.findIndex(u => u.uid === uid);
+                        if (index !== -1) {
+                            state.users.splice(index, 1);
+                            updated = true;
+                        }
+                    }
+                });
+                if (updated) {
+                    renderAdminUsers();
+                    const elUsers = document.getElementById('stat-users');
+                    if (elUsers) elUsers.innerText = state.users.length;
+                }
+            });
+        };
+
         window.listenForOrderUpdates = listenForOrderUpdates;
+
+        function loadGoogleMaps() {
+            const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+            
+            if (!apiKey || apiKey === 'YOUR_GOOGLE_MAPS_API_KEY') {
+                console.warn("Google Maps API Key is missing or invalid. Please set VITE_GOOGLE_MAPS_API_KEY in your environment.");
+                const mapPlaceholders = ['contact-map', 'reserve-map'];
+                mapPlaceholders.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.innerHTML = `
+                            <div style="height: 100%; width: 100%; background: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #666;">
+                                <i class="fa-solid fa-map-location-dot" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                <p>Map is currently unavailable.</p>
+                                <p style="font-size: 0.8rem;">Please provide a valid Google Maps API Key in the settings.</p>
+                            </div>
+                        `;
+                    }
+                });
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&callback=initMap`;
+            script.async = true;
+            script.defer = true;
+            script.onerror = () => {
+                console.error("Failed to load Google Maps script.");
+            };
+            document.head.appendChild(script);
+        }
+
+        // Render D3 stats on load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadGoogleMaps();
+            setTimeout(renderD3Stats, 500);
+            window.addEventListener('resize', () => {
+                clearTimeout(window.d3ResizeTimer);
+                window.d3ResizeTimer = setTimeout(renderD3Stats, 200);
+            });
+            
+            if (state.user && state.user.role === 'admin') {
+                window.listenForAdminOrderUpdates();
+                window.listenForAdminUsersUpdates();
+            }
+        });
     </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged } from 'firebase/auth';
 import { auth, db } from './firebase';
-import { setDoc, doc, onSnapshot, collection, query, where } from 'firebase/firestore';
+import { setDoc, doc, onSnapshot, collection, query, where, getDoc } from 'firebase/firestore';
 
-export { signInWithEmailAndPassword, createUserWithEmailAndPassword, auth, db, setDoc, doc, onSnapshot, collection, query, where };
+export { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, auth, db, setDoc, doc, getDoc, onSnapshot, collection, query, where };

@@ -10,6 +10,14 @@ async function startServer() {
   const PORT = 3000;
 
   // API routes
+  app.use(express.json());
+  app.post("/api/send-confirmation", async (req, res) => {
+    const { email, orderId } = req.body;
+    console.log(`Sending confirmation email to ${email} for order ${orderId}`);
+    // In a real app, integrate with an email service like SendGrid or Nodemailer here
+    res.json({ status: "ok" });
+  });
+
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok" });
   });

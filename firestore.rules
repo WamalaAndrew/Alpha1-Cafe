@@ -6,13 +6,14 @@ service cloud.firestore {
     function isAuthenticated() { return request.auth != null; }
     function isAdmin() {
       return isAuthenticated() && 
-             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+             (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+              (request.auth.token.email == "wamalaandrew632@gmail.com" && request.auth.token.email_verified == true));
     }
     function isOwner(userId) { return isAuthenticated() && request.auth.uid == userId; }
 
     match /orders/{orderId} {
-      allow read: if isAuthenticated() && (isOwner(resource.data.userId) || isAdmin());
-      allow write: if isAuthenticated() && (isOwner(request.resource.data.userId) || isAdmin());
+      allow read: if isAuthenticated() && (request.auth.token.email == resource.data.customerInfo || isAdmin());
+      allow write: if isAuthenticated() && (request.auth.token.email == request.resource.data.customerInfo || isAdmin());
     }
     
     match /users/{userId} {

@@ -9,9 +9,10 @@
         "status": { "type": "string", "enum": ["pending", "preparing", "ready", "delivered"] },
         "items": { "type": "array" },
         "total": { "type": "number" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "createdAt": { "type": "string", "format": "date-time" },
+        "customerInfo": { "type": "string", "format": "email" }
       },
-      "required": ["id", "status", "items", "total", "createdAt"]
+      "required": ["id", "status", "items", "total", "createdAt", "customerInfo"]
     },
     "User": {
       "title": "User",
