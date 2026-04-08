@@ -2,8 +2,10 @@ import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
 import { fileURLToPath } from "url";
+import { GoogleGenAI } from "@google/genai";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 async function startServer() {
   const app = express();
@@ -11,10 +13,64 @@ async function startServer() {
 
   // API routes
   app.use(express.json());
+  
+  app.post("/api/generate-image", async (req, res) => {
+    try {
+      const { prompt } = req.body;
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash-image',
+        contents: { parts: [{ text: prompt }] },
+        config: { imageConfig: { aspectRatio: "1:1" } }
+      });
+      
+      let base64Image = null;
+      for (const part of response.candidates[0].content.parts) {
+        if (part.inlineData) {
+          base64Image = part.inlineData.data;
+          break;
+        }
+      }
+      
+      if (base64Image) {
+        res.json({ imageUrl: `data:image/png;base64,${base64Image}` });
+      } else {
+        res.status(500).json({ error: "Failed to generate image" });
+      }
+    } catch (error) {
+      console.error("Image generation error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/generate-video", async (req, res) => {
+    try {
+      const { prompt } = req.body;
+      let operation = await ai.models.generateVideos({
+        model: 'veo-3.1-lite-generate-preview',
+        prompt: prompt,
+        config: { numberOfVideos: 1, resolution: '1080p', aspectRatio: '16:9' }
+      });
+
+      while (!operation.done) {
+        await new Promise(resolve => setTimeout(resolve, 10000));
+        operation = await ai.operations.getVideosOperation({operation: operation});
+      }
+
+      const downloadLink = operation.response?.generatedVideos?.[0]?.video?.uri;
+      if (downloadLink) {
+        res.json({ videoUrl: downloadLink });
+      } else {
+        res.status(500).json({ error: "Failed to generate video" });
+      }
+    } catch (error) {
+      console.error("Video generation error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   app.post("/api/send-confirmation", async (req, res) => {
     const { email, orderId } = req.body;
     console.log(`Sending confirmation email to ${email} for order ${orderId}`);
-    // In a real app, integrate with an email service like SendGrid or Nodemailer here
     res.json({ status: "ok" });
   });
 

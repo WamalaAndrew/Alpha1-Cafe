@@ -1797,9 +1797,6 @@
         <script>
             const hamburger = document.getElementById('hamburger');
             const navLinks = document.getElementById('nav-links');
-            hamburger.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-            });
             
             navLinks.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', () => {
@@ -2920,9 +2917,9 @@
 // Initial Data Defaults
 const defaultMenu = [
     // Appetizers
-    { id: 1, name: "Cassava Chips & Guac", category: "Appetizers", price: 12000, emoji: "🍟", image: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=500&q=60", desc: "Crispy fried cassava wedges served with fresh homemade guacamole.", allergens: [], tags: ["veg", "gf"] },
-    { id: 2, name: "Samosa Trio", category: "Appetizers", price: 15000, emoji: "🥟", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=60", desc: "Three crispy pastries filled with spiced beef, chicken, and lentils.", allergens: ["gluten"], tags: [] },
-    { id: 3, name: "Plantain Bites", category: "Appetizers", price: 10000, emoji: "🍌", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=60", desc: "Sweet fried plantains with a spicy chili dip.", allergens: [], tags: ["veg", "spicy", "gf"] },
+    { id: 1, name: "Cassava Chips & Guac", category: "Appetizers", price: 12000, emoji: "🍟", image: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=500&q=60", desc: "Crispy fried cassava wedges served with fresh homemade guacamole.", allergens: [], tags: ["veg", "gf"], ingredients: ["cassava", "avocado", "lime", "cilantro"] },
+    { id: 2, name: "Samosa Trio", category: "Appetizers", price: 15000, emoji: "🥟", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=60", desc: "Three crispy pastries filled with spiced beef, chicken, and lentils.", allergens: ["gluten"], tags: [], ingredients: ["beef", "chicken", "lentils", "flour", "spices"] },
+    { id: 3, name: "Plantain Bites", category: "Appetizers", price: 10000, emoji: "🍌", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=60", desc: "Sweet fried plantains with a spicy chili dip.", allergens: [], tags: ["veg", "spicy", "gf"], ingredients: ["plantain", "chili"] },
     
     // Main Courses
     { id: 4, name: "Alpha1 Grilled Tilapia", category: "Main Courses", price: 35000, emoji: "🐟", image: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=500&q=60", desc: "Whole grilled Lake Victoria tilapia with lemon butter sauce and kachumbari.", allergens: ["fish", "dairy"], tags: ["gf"] },
@@ -3391,7 +3388,7 @@ function renderMenu(category = 'all', searchQuery = '') {
     if (searchQuery) {
         if (window.Fuse) {
             const fuse = new window.Fuse(filtered, {
-                keys: ['name', 'desc', 'category', 'tags', 'allergens'],
+                keys: ['name', 'desc', 'category', 'tags', 'allergens', 'ingredients'],
                 threshold: 0.4,
                 distance: 100
             });
@@ -3402,7 +3399,8 @@ function renderMenu(category = 'all', searchQuery = '') {
                 fuzzyMatch(searchQuery, item.desc) ||
                 fuzzyMatch(searchQuery, item.category) ||
                 (item.tags && item.tags.some(tag => fuzzyMatch(searchQuery, tag))) ||
-                (item.allergens && item.allergens.some(alg => fuzzyMatch(searchQuery, alg)))
+                (item.allergens && item.allergens.some(alg => fuzzyMatch(searchQuery, alg))) ||
+                (item.ingredients && item.ingredients.some(ing => fuzzyMatch(searchQuery, ing)))
             );
         }
     }
@@ -4566,6 +4564,7 @@ function setupEventListeners() {
     
     if (hamburger && navLinks) {
         hamburger.addEventListener('click', () => {
+            console.log('Hamburger clicked');
             navLinks.classList.toggle('active');
             const icon = hamburger.querySelector('i');
             if (navLinks.classList.contains('active')) {
@@ -4999,79 +4998,30 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
             try {
-                // Create a fresh instance to ensure we have the latest key
-                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-                
-                let operation = await ai.models.generateVideos({
-                    model: 'veo-3.1-lite-generate-preview',
-                    prompt: 'A cinematic, high-quality promotional video for a modern African cafe named Alpha1 Cafe. Showcasing elegant ambiance, warm lighting, and a close-up of a delicious, steaming cup of coffee next to a beautifully plated African dish.',
-                    config: {
-                        numberOfVideos: 1,
-                        resolution: '1080p',
-                        aspectRatio: '16:9'
-                    }
+                const response = await fetch('/api/generate-video', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: 'A cinematic, high-quality promotional video for a modern African cafe named Alpha1 Cafe. Showcasing elegant ambiance, warm lighting, and a close-up of a delicious, steaming cup of coffee next to a beautifully plated African dish.' })
                 });
 
-                while (!operation.done) {
-                    await new Promise(resolve => setTimeout(resolve, 10000));
-                    operation = await ai.operations.getVideosOperation({operation: operation});
-                }
-
-                const downloadLink = operation.response?.generatedVideos?.[0]?.video?.uri;
+                const data = await response.json();
                 
-                if (downloadLink) {
-                    const response = await fetch(downloadLink, {
-                        method: 'GET',
-                        headers: {
-                            'x-goog-api-key': process.env.GEMINI_API_KEY,
-                        },
-                    });
-                    
-                    if (response.ok) {
-                        const blob = await response.blob();
-                        const videoUrl = URL.createObjectURL(blob);
-                        container.innerHTML = `
-                            <video width="100%" controls style="border-radius: 10px; box-shadow: var(--shadow);">
-                                <source src="${videoUrl}" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                            <div style="margin-top: 15px; text-align: center;">
-                                <a href="${videoUrl}" download="alpha1-promo.mp4" class="btn btn-outline">Download Video</a>
-                            </div>
-                        `;
-                    } else {
-                        throw new Error('Failed to fetch video content');
-                    }
+                if (response.ok && data.videoUrl) {
+                    container.innerHTML = `
+                        <video width="100%" controls style="border-radius: 10px; box-shadow: var(--shadow);">
+                            <source src="${data.videoUrl}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div style="margin-top: 15px; text-align: center;">
+                            <a href="${data.videoUrl}" download="alpha1-promo.mp4" class="btn btn-outline">Download Video</a>
+                        </div>
+                    `;
                 } else {
-                    throw new Error('No video URI returned');
+                    throw new Error(data.error || 'Failed to generate video');
                 }
             } catch (error) {
                 console.error("Video generation error:", error);
-                let errorMessage = error.message;
-                try {
-                    const parsedError = JSON.parse(error.message);
-                    if (parsedError.error && parsedError.error.message) {
-                        errorMessage = parsedError.error.message;
-                    }
-                } catch (e) {
-                    // Not JSON, use original message
-                }
-                
-                container.innerHTML = `<p style="color: #e74c3c;">Failed to generate video: ${errorMessage}</p>`;
-                
-                if (errorMessage.includes("permission") || errorMessage.includes("403")) {
-                    container.innerHTML += `
-                        <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-dark);">
-                            This error usually means your API key doesn't have permission for the video generation model. 
-                            Please try selecting a different API key or contact support.
-                        </p>
-                    `;
-                    if (window.aistudio) {
-                        container.innerHTML += `<button class="btn btn-outline" style="margin-top: 10px; font-size: 0.8rem;" onclick="window.aistudio.openSelectKey()">Change API Key</button>`;
-                    }
-                } else if (errorMessage.includes("Requested entity was not found")) {
-                    container.innerHTML += `<p style="font-size: 0.8rem; margin-top: 10px;">Please try generating again to re-select your API key.</p>`;
-                }
+                container.innerHTML = `<p style="color: #e74c3c;">Failed to generate video: ${error.message}</p>`;
             } finally {
                 btn.innerText = 'Generate Video';
                 btn.disabled = false;
@@ -5086,17 +5036,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Check for API key first
-            if (window.aistudio && !await window.aistudio.hasSelectedApiKey()) {
-                try {
-                    await window.aistudio.openSelectKey();
-                } catch (e) {
-                    console.error("Failed to open key selector:", e);
-                    return;
-                }
-            }
-
-            const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
             const btn = document.getElementById('ai-generate-image-btn');
             const previewContainer = document.getElementById('ai-image-preview-container');
             const hiddenInput = document.getElementById('menu-item-ai-image');
@@ -5106,58 +5045,28 @@ document.addEventListener('DOMContentLoaded', () => {
             previewContainer.innerHTML = 'Generating image...';
 
             try {
-                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-                const response = await ai.models.generateContent({
-                    model: 'gemini-2.5-flash-image',
-                    contents: {
-                        parts: [{ text: `Generate a high-quality, professional, appealing food image for a menu item named "${name}" with the description: "${desc}".` }],
-                    },
-                    config: {
-                        imageConfig: {
-                            aspectRatio: "1:1"
-                        }
-                    }
+                const response = await fetch('/api/generate-image', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: `Generate a high-quality, professional, appealing food image for a menu item named "${name}" with the description: "${desc}".` })
                 });
 
-                let foundImage = false;
-                for (const part of response.candidates[0].content.parts) {
-                    if (part.inlineData) {
-                        const base64EncodeString = part.inlineData.data;
-                        const imageUrl = `data:image/png;base64,${base64EncodeString}`;
-                        
-                        previewContainer.innerHTML = `<img src="${imageUrl}" style="max-width: 100%; border-radius: 5px;">`;
-                        hiddenInput.value = imageUrl;
-                        foundImage = true;
-                        break;
-                    }
-                }
-                if (!foundImage) {
-                    previewContainer.innerHTML = 'Failed to generate image.';
+                const data = await response.json();
+                
+                if (response.ok && data.imageUrl) {
+                    previewContainer.innerHTML = `<img src="${data.imageUrl}" style="max-width: 100%; border-radius: 5px;">`;
+                    hiddenInput.value = data.imageUrl;
+                } else {
+                    previewContainer.innerHTML = `<p style="color: #e74c3c;">Failed to generate image: ${data.error || 'Unknown error'}</p>`;
                 }
             } catch (error) {
                 console.error("Image generation error:", error);
-                let errorMessage = error.message;
-                try {
-                    const parsedError = JSON.parse(error.message);
-                    if (parsedError.error && parsedError.error.message) {
-                        errorMessage = parsedError.error.message;
-                    }
-                } catch (e) {
-                    // Not JSON, use original message
-                }
-                
-                previewContainer.innerHTML = `<p style="color: #e74c3c;">Failed to generate image: ${errorMessage}</p>`;
-                if (errorMessage.includes("permission") || errorMessage.includes("403")) {
-                    previewContainer.innerHTML += `<p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-dark);">This error usually means your API key doesn't have permission for this model. Please try selecting a different API key or contact support.</p>`;
-                    if (window.aistudio) {
-                        previewContainer.innerHTML += `<button class="btn btn-outline" style="margin-top: 10px; font-size: 0.8rem;" onclick="window.aistudio.openSelectKey()">Change API Key</button>`;
-                    }
-                }
+                previewContainer.innerHTML = `<p style="color: #e74c3c;">Failed to generate image: ${error.message}</p>`;
             } finally {
                 btn.innerText = 'AI Generate';
                 btn.disabled = false;
             }
-        }
+        };
         // QR Code Generation
         function generateQRCode() {
             const qrImg = document.getElementById('menu-qr-code');
