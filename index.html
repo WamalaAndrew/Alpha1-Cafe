@@ -4029,33 +4029,33 @@ function viewOrderDetails(id) {
     
     const content = document.getElementById('admin-order-details-content');
     content.innerHTML = `
-        <div style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
-            <h4 style="margin-bottom: 10px; color: var(--forest-green);">Customer Details</h4>
-            <p><strong>Name:</strong> ${order.customer}</p>
-            <p><strong>Phone:</strong> ${order.phone}</p>
-            <p><strong>Address:</strong> ${order.address || 'N/A'}</p>
+        <div style="margin-bottom: 20px; background: #1e1e1e; padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="margin-bottom: 15px; color: var(--forest-green); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; text-transform: uppercase;">Customer Details</h4>
+            <p style="margin-bottom: 8px; color: var(--text-dark);"><strong>Name:</strong> ${order.customer}</p>
+            <p style="margin-bottom: 8px; color: var(--text-dark);"><strong>Phone:</strong> ${order.phone}</p>
+            <p style="margin-bottom: 0; color: var(--text-dark);"><strong>Address:</strong> ${order.address || 'N/A'}</p>
         </div>
-        <div style="margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
-            <h4 style="margin-bottom: 10px; color: var(--forest-green);">Order Summary</h4>
-            <p><strong>Order ID:</strong> #${order.id}</p>
-            <p><strong>Type:</strong> ${order.type}</p>
-            <p><strong>Payment:</strong> ${order.payment}</p>
-            <p><strong>Date:</strong> ${new Date(order.date).toLocaleString()}</p>
-            <p><strong>Status:</strong> <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></p>
+        <div style="margin-bottom: 20px; background: #1e1e1e; padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="margin-bottom: 15px; color: var(--forest-green); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; text-transform: uppercase;">Order Summary</h4>
+            <p style="margin-bottom: 8px; color: var(--text-dark);"><strong>Order ID:</strong> #${order.id}</p>
+            <p style="margin-bottom: 8px; color: var(--text-dark);"><strong>Type:</strong> ${order.type}</p>
+            <p style="margin-bottom: 8px; color: var(--text-dark);"><strong>Payment:</strong> ${order.payment}</p>
+            <p style="margin-bottom: 8px; color: var(--text-dark);"><strong>Date:</strong> ${new Date(order.date).toLocaleString()}</p>
+            <p style="margin-bottom: 0; color: var(--text-dark);"><strong>Status:</strong> <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></p>
         </div>
-        <h4 style="margin-bottom: 10px; border-bottom: var(--border); padding-bottom: 5px;">Items</h4>
+        <h4 style="margin-bottom: 15px; color: var(--forest-green); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Items</h4>
         <div style="margin-bottom: 20px;">
             ${order.items.map(item => `
-                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255,255,255,0.1);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed rgba(255,255,255,0.1);">
                     <div>
-                        <div style="font-weight: 500;">${item.qty}x ${item.name}</div>
-                        ${item.instructions ? `<div style="font-size: 0.85rem; color: var(--flame-orange); margin-top: 3px;">Note: ${item.instructions}</div>` : ''}
+                        <div style="font-weight: 600; color: var(--text-dark);">${item.qty}x ${item.name}</div>
+                        ${item.instructions ? `<div style="font-size: 0.85rem; color: var(--flame-orange); margin-top: 4px;">Note: ${item.instructions}</div>` : ''}
                     </div>
-                    <div>${formatMoney(item.price * item.qty)}</div>
+                    <div style="color: var(--text-dark);">${formatMoney(item.price * item.qty)}</div>
                 </div>
             `).join('')}
         </div>
-        <div style="text-align: right; font-size: 1.2rem; font-weight: bold; color: var(--forest-green);">
+        <div style="text-align: right; font-size: 1.4rem; font-weight: 700; color: var(--flame-orange); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
             Total: ${formatMoney(order.total)}
         </div>
     `;
