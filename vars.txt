@@ -1,0 +1,215 @@
+47:            background-color: var(--cream-bg);
+48:            color: var(--text-dark);
+55:            color: var(--forest-green);
+75:            transition: var(--transition);
+87:            background-color: var(--flame-orange);
+88:            color: var(--white);
+98:            background-color: var(--forest-green);
+99:            color: var(--white);
+109:            border: 2px solid var(--forest-green);
+110:            color: var(--forest-green);
+114:            background-color: var(--forest-green);
+115:            color: var(--white);
+120:            background-color: var(--cream-bg);
+131:            border-bottom: 1px solid var(--border);
+136:            box-shadow: var(--shadow);
+137:            background-color: var(--cream-bg);
+138:            border-bottom: 1px solid var(--border);
+156:            color: var(--flame-orange);
+173:            color: var(--text-dark);
+178:            color: var(--forest-green);
+188:            background-color: var(--flame-orange);
+208:            color: var(--text-dark);
+209:            transition: var(--transition);
+213:            color: var(--flame-orange);
+226:            background-color: var(--flame-orange);
+242:            color: var(--forest-green);
+306:            color: var(--flame-orange);
+317:            color: var(--white);
+341:            background-color: var(--cream-bg);
+342:            color: var(--text-dark);
+359:            color: var(--forest-green);
+369:            color: var(--text-light);
+389:            color: var(--text-light);
+394:            color: var(--flame-orange);
+400:            transition: var(--transition);
+404:            color: var(--forest-green);
+415:            background: var(--white);
+416:            border-radius: var(--border-radius);
+417:            border: var(--border);
+419:            box-shadow: var(--shadow);
+420:            transition: var(--transition);
+443:            background: var(--golden-amber);
+444:            color: var(--forest-green);
+468:            color: var(--flame-orange);
+474:            color: var(--text-light);
+492:            color: var(--text-light);
+500:            background: var(--forest-green);
+502:            color: var(--white);
+518:            color: var(--white);
+547:            color: var(--white);
+585:            transition: var(--transition);
+589:            border-color: var(--forest-green);
+598:            color: var(--text-light);
+616:            background: var(--white);
+619:            color: var(--text-dark);
+623:            background: var(--forest-green);
+624:            color: var(--white);
+625:            border-color: var(--forest-green);
+636:            background: var(--white);
+644:            transition: var(--transition);
+661:            background: var(--cream-bg);
+688:            color: var(--forest-green);
+692:            color: var(--flame-orange);
+700:            color: var(--text-light);
+744:            border-radius: var(--border-radius);
+769:            transition: var(--transition);
+798:            background: var(--white);
+801:            box-shadow: var(--shadow);
+811:            color: var(--text-dark);
+827:            background: var(--white);
+829:            border-radius: var(--border-radius);
+830:            box-shadow: var(--shadow);
+844:            color: var(--text-light);
+850:            border: 1px solid var(--border);
+854:            background-color: var(--cream-bg);
+855:            color: var(--text-dark);
+857:            transition: var(--transition);
+861:            border-color: var(--flame-orange);
+887:            background: var(--forest-green);
+888:            color: var(--white);
+890:            border-radius: var(--border-radius);
+897:            color: var(--golden-amber);
+908:            color: var(--golden-amber);
+952:            background: var(--white);
+954:            color: var(--forest-green);
+958:            background: var(--white);
+959:            border-radius: var(--border-radius);
+961:            box-shadow: var(--shadow);
+984:            color: var(--text-dark);
+990:            color: var(--text-light);
+997:            background: var(--cream-bg);
+1004:            color: var(--forest-green);
+1029:            color: var(--forest-green);
+1045:            background: var(--white);
+1054:            border-color: var(--forest-green);
+1056:            color: var(--forest-green);
+1067:            background: var(--white);
+1069:            border-radius: var(--border-radius);
+1070:            box-shadow: var(--shadow);
+1078:            background: var(--cream-bg);
+1082:            background: var(--forest-green);
+1083:            color: var(--white);
+1093:            color: var(--golden-amber);
+1108:            transition: var(--transition);
+1114:            border-left: 4px solid var(--golden-amber);
+1120:            color: var(--text-dark);
+1128:            color: var(--forest-green);
+1139:            background: var(--white);
+1142:            box-shadow: var(--shadow);
+1146:            color: var(--text-dark);
+1157:            background: var(--white);
+1160:            box-shadow: var(--shadow);
+1165:            color: var(--forest-green);
+1184:            color: var(--text-light);
+1193:            color: var(--text-dark);
+1198:            background: var(--white);
+1201:            box-shadow: var(--shadow);
+1202:            color: var(--text-dark);
+1224:            color: var(--text-light);
+1257:            background: var(--white);
+1275:            background: var(--forest-green);
+1287:            transition: var(--transition);
+1297:            border-left: 4px solid var(--golden-amber);
+1302:            background: var(--cream-bg);
+1303:            color: var(--text-dark);
+1326:            background: var(--white);
+1331:            color: var(--text-dark);
+1336:            background: var(--footer-bg);
+1337:            color: var(--footer-text);
+1349:            color: var(--golden-amber);
+1356:            color: var(--footer-text);
+1358:            transition: var(--transition);
+1362:            color: var(--flame-orange);
+1370:            background: var(--border);
+1374:            transition: var(--transition);
+1378:            background: var(--flame-orange);
+1385:            border-top: 1px solid var(--border);
+1386:            color: var(--footer-text);
+1396:            background-color: var(--flame-orange);
+1452:            background: var(--forest-green);
+1530:                background: var(--cream-bg);
+1534:                transition: var(--transition);
+1587:                border-bottom: 3px solid var(--golden-amber);
+1729:            <section class="stats-bar" id="d3-stats-container" style="padding: 50px 5%; background-color: var(--cream-bg); border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05); margin-bottom: 80px; display: flex; justify-content: center; align-items: center; min-height: 200px;">
+1753:                    <button class="btn btn-primary" style="background: var(--cream-bg); color: var(--forest-green);" onclick="copyPromoCode()">Copy Code</button>
+1758:            <section class="qr-section" style="padding: 60px 20px; background: var(--forest-green); color: white; text-align: center;">
+1762:                    <div id="qr-code-container" style="background: var(--white); padding: 20px; display: inline-block; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+1790:            <section class="reviews-section" style="padding: 80px 20px; background: var(--cream-bg);">
+1842:                    <div id="loyalty-content" style="text-align: center; padding: 20px; background: var(--forest-green); color: white; border-radius: 10px; margin-bottom: 20px;">
+2012:                            <p style="text-align: center; color: var(--text-light); margin: 20px 0;">Cart is empty</p>
+2016:                            <input type="text" id="promo-input" placeholder="Promo Code" style="color: var(--text-dark);">
+2026:                            <div class="summary-row" id="discount-row" style="display: none; color: var(--forest-green);">
+2066:                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; background: var(--white); padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+2068:                        <label style="display: block; font-size: 0.85rem; color: var(--text-light); margin-bottom: 5px;">Date Range</label>
+2075:                        <label style="display: block; font-size: 0.85rem; color: var(--text-light); margin-bottom: 5px;">Sort By</label>
+2191:    <div id="staff-login-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
+2210:    <div id="admin-login-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
+2230:    <div id="user-login-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
+2256:    <div id="password-reset-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
+2270:    <div id="user-signup-container" style="display: none; min-height: 100vh; background: var(--cream-bg); padding-top: 50px;">
+2296:    <div id="staff-dashboard" style="display: none; min-height: 100vh; background: var(--cream-bg);">
+2451:                <p style="color: var(--text-light); margin-top: 10px;">Select a tab on the left to manage specific areas.</p>
+2678:                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Create a short promotional video using Veo showcasing the cafe's ambiance and signature dishes, suitable for social media marketing.</p>
+2708:            <h3 id="add-cart-title" style="margin-bottom: 10px; font-family: 'Cormorant Garamond', serif; color: var(--forest-green);">Item Name</h3>
+2709:            <p id="add-cart-desc" style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Description</p>
+2723:            <h3 style="margin-bottom: 20px; font-family: 'Cormorant Garamond', serif; color: var(--forest-green);">Order Details</h3>
+2734:            <h3 style="margin-bottom: 20px; font-family: 'Cormorant Garamond', serif; color: var(--forest-green);">Add Gallery Media</h3>
+2748:                    <small style="color: var(--text-light);">Upload a high-quality image or video for the gallery.</small>
+2759:            <h3 style="margin-bottom: 20px; font-family: 'Cormorant Garamond', serif; color: var(--forest-green);">Add Menu Item</h3>
+2797:                    <small style="color: var(--text-light);">Upload a high-quality image or video for this item or generate one.</small>
+3191:        list.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 40px 0;">No orders found matching your criteria.</p>';
+3196:        let statusColor = 'var(--forest-green)';
+3198:        if (order.status === 'Pending') { statusColor = 'var(--flame-orange)'; progress = 25; }
+3201:        if (order.status === 'Delivered') { statusColor = 'var(--forest-green)'; progress = 100; }
+3204:        <div style="background: var(--white); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+3207:                    <h3 style="margin-bottom: 5px; color: var(--forest-green);">Order #${order.id}</h3>
+3208:                    <small style="color: var(--text-light);">${new Date(order.date).toLocaleString()}</small>
+3217:                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-light); margin-bottom: 5px;">
+3218:                    <span style="${progress >= 25 ? 'color: var(--forest-green); font-weight: bold;' : ''}">Pending</span>
+3219:                    <span style="${progress >= 50 ? 'color: var(--forest-green); font-weight: bold;' : ''}">Preparing</span>
+3220:                    <span style="${progress >= 75 ? 'color: var(--forest-green); font-weight: bold;' : ''}">Ready</span>
+3221:                    <span style="${progress >= 100 ? 'color: var(--forest-green); font-weight: bold;' : ''}">Delivered</span>
+3233:                            ${item.instructions ? `<div style="font-size: 0.8rem; color: var(--flame-orange); margin-top: 2px;">Note: ${item.instructions}</div>` : ''}
+3239:            <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-light);">
+3481:        container.innerHTML = '<p style="text-align: center; color: var(--text-light); margin: 20px 0;">Cart is empty</p>';
+3488:                    ${item.instructions ? `<p style="font-size: 0.8rem; color: var(--flame-orange); margin: 2px 0;">Note: ${item.instructions}</p>` : ''}
+3501:            `<span class="tag" style="cursor:pointer; background: var(--cream-bg); border: 1px dashed var(--forest-green); color: var(--forest-green);" onclick="document.getElementById('promo-input').value='${p.code}'; applyPromo();">${p.code}</span>`
+3576:            `<span class="tag" style="background: var(--forest-green); color: white; margin-right: 5px;">
+3581:        document.getElementById('promo-message').style.color = 'var(--text-dark)';
+3925:            <h4 style="margin-bottom: 10px; color: var(--forest-green);">Customer Details</h4>
+3931:            <h4 style="margin-bottom: 10px; color: var(--forest-green);">Order Summary</h4>
+3944:                        ${item.instructions ? `<div style="font-size: 0.85rem; color: var(--flame-orange); margin-top: 3px;">Note: ${item.instructions}</div>` : ''}
+3950:        <div style="text-align: right; font-size: 1.2rem; font-weight: bold; color: var(--forest-green);">
+4136:                <i class="fa-solid fa-user" style="color: var(--forest-green); width: 20px;"></i>
+4140:                <i class="fa-solid fa-envelope" style="color: var(--forest-green); width: 20px;"></i>
+4144:                <i class="fa-solid fa-phone" style="color: var(--forest-green); width: 20px;"></i>
+4148:                <i class="fa-solid fa-location-dot" style="color: var(--forest-green); width: 20px;"></i>
+4157:            <div class="order-item" style="border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; background: var(--white);">
+4162:                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-light);">
+4168:        : '<p style="text-align: center; color: var(--text-light); padding: 20px;">No orders yet.</p>';
+4707:            renderBarChart('#sales-chart', salesData, 'day', 'sales', 'var(--forest-green)');
+4714:            renderBarChart('#popular-dishes-chart', dishData, 'name', 'count', 'var(--flame-orange)');
+4868:                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--flame-orange); margin-bottom: 15px;"></i>
+4870:                    <p style="font-size: 0.8rem; color: var(--text-light);">This process usually takes 2-3 minutes.</p>
+4907:                            <video width="100%" controls style="border-radius: 10px; box-shadow: var(--shadow);">
+4937:                        <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-dark);">
+5024:                    previewContainer.innerHTML += `<p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-dark);">This error usually means your API key doesn't have permission for this model. Please try selecting a different API key or contact support.</p>`;
+5048:                <div class="review-card" style="background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+5050:                        <h4 style="color: var(--forest-green);">${r.name}</h4>
+5055:                    <p style="color: var(--text-light); font-style: italic; line-height: 1.6;">"${r.text}"</p>
+5324:                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #eee; border-radius: 8px; ${points >= r.points ? 'border-color: var(--forest-green); background: #f0fff0;' : 'opacity: 0.6;'}">
+5326:                                <i class="fa-solid ${r.icon}" style="color: var(--forest-green);"></i>
+5643:                .style('fill', 'var(--forest-green)')
+5653:                .style('fill', 'var(--text-dark)')
+5674:                .style('fill', 'var(--text-light)')

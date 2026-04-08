@@ -3,39 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alpha1 Cafe</title>
+    <title>Alpha Cafe</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <style>
         :root {
-            --forest-green: #2c3e50; /* Changed to a more professional dark tone */
-            --flame-orange: #8c7b60; /* Changed to a more professional muted tone */
+            --forest-green: #d4af37; /* Gold/Bronze for accents */
+            --flame-orange: #b57b4a; /* Muted copper */
             --golden-amber: #e8a87c;
-            --cream-bg: #f9f7f2; /* Slightly warmer, professional background */
-            --text-dark: #333333;
-            --text-light: #666666;
-            --white: #FFFFFF;
-            --border-radius: 0px; /* Modern, sharp edges */
-            --shadow: 0 4px 6px rgba(0,0,0,0.05);
-            --border: 1px solid rgba(0,0,0,0.1);
-            --transition: all 0.3s ease;
-            --footer-bg: #2c3e50;
-            --footer-text: #ffffff;
-        }
-
-        body.dark-mode {
-            --forest-green: #81b29a;
-            --flame-orange: #e07a5f;
-            --golden-amber: #f2cc8f;
-            --cream-bg: #121212;
-            --text-dark: #f4f4f4;
-            --text-light: #b0b0b0;
-            --white: #1e1e1e;
+            --cream-bg: #0a0a0a; /* Deep black background */
+            --text-dark: #f0f0f0; /* Light text for dark mode */
+            --text-light: #a0a0a0; /* Muted text */
+            --white: #161616; /* Surface color for cards */
+            --border-radius: 4px;
             --shadow: 0 10px 30px rgba(0,0,0,0.5);
-            --border: 1px solid rgba(255,255,255,0.05);
-            --footer-bg: #000000;
-            --footer-text: #b0b0b0;
+            --border: 1px solid rgba(255,255,255,0.08);
+            --transition: all 0.3s ease;
+            --footer-bg: #050505;
+            --footer-text: #888888;
         }
 
         html {
@@ -85,22 +71,22 @@
 
         .btn-primary {
             background-color: var(--flame-orange);
-            color: var(--white);
+            color: #ffffff;
         }
 
         .btn-primary:hover {
-            background-color: #d67118;
+            background-color: #9a663b;
             transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3);
+            box-shadow: 0 4px 10px rgba(181, 123, 74, 0.3);
         }
 
         .btn-secondary {
             background-color: var(--forest-green);
-            color: var(--white);
+            color: #ffffff;
         }
 
         .btn-secondary:hover {
-            background-color: #224a23;
+            background-color: #b5952f;
             transform: translateY(-2px);
         }
 
@@ -112,40 +98,48 @@
 
         .btn-outline:hover {
             background-color: var(--forest-green);
-            color: var(--white);
+            color: #ffffff;
         }
 
         /* Navigation */
         nav {
-            background-color: var(--cream-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background-color: transparent;
             padding: 20px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
+            position: fixed;
+            width: 100%;
+            box-sizing: border-box;
             top: 0;
             z-index: 1000;
             transition: all 0.3s ease;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
         nav.scrolled {
             padding: 15px 5%;
             box-shadow: var(--shadow);
-            background-color: var(--cream-bg);
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
         }
 
         .logo {
-            font-size: 1.8rem;
+            font-size: 1.5rem; /* Slightly smaller for mobile */
             font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             cursor: pointer;
             transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
         }
 
         .logo:hover {
@@ -162,8 +156,33 @@
         }
 
         .nav-links {
+            display: none; /* Hidden by default on mobile */
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 20px 5%;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex; /* Shown on desktop */
+                flex-direction: row;
+                position: static;
+                background-color: transparent;
+                padding: 0;
+                width: auto;
+                gap: 30px;
+                border-bottom: none;
+            }
+        }
+
+        .nav-links.active {
             display: flex;
-            gap: 30px;
         }
 
         .nav-links li a {
@@ -172,6 +191,7 @@
             padding: 5px 0;
             color: var(--text-dark);
             transition: color 0.3s ease;
+            display: block;
         }
 
         .nav-links li a:hover, .nav-links li a.active {
@@ -236,10 +256,16 @@
         }
 
         .hamburger {
-            display: none;
+            display: block; /* Shown on mobile */
             font-size: 1.5rem;
             cursor: pointer;
             color: var(--forest-green);
+        }
+
+        @media (min-width: 768px) {
+            .hamburger {
+                display: none; /* Hidden on desktop */
+            }
         }
 
         /* Pages */
@@ -248,6 +274,10 @@
             min-height: calc(100vh - 200px);
             padding-bottom: 50px;
             animation: fadeIn 0.4s ease;
+        }
+
+        .page:not(#page-home) {
+            padding-top: 100px;
         }
 
         .page.active {
@@ -262,14 +292,41 @@
         .hero {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 80px 5% 60px;
-            background: var(--cream-bg);
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+            margin-bottom: 40px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+            z-index: 1;
         }
 
         .hero-content {
             flex: 1;
-            padding-right: 50px;
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
         }
 
         .hero-subtitle {
@@ -281,49 +338,43 @@
             margin-bottom: 15px;
             display: block;
             font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .hero h1 {
-            font-size: 4.5rem;
+            font-size: 3rem; /* Reduced for mobile */
             line-height: 1.1;
             margin-bottom: 25px;
-            color: var(--forest-green);
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 4.5rem;
+            }
         }
 
         .hero p {
             font-size: 1.15rem;
-            color: var(--text-light);
-            margin-bottom: 40px;
-            max-width: 500px;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0 auto 40px;
+            max-width: 600px;
             line-height: 1.7;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
         }
 
         .hero-btns {
             display: flex;
             gap: 15px;
+            justify-content: center;
+            flex-direction: column; /* Stack on mobile */
         }
 
-        .hero-image {
-            flex: 1;
-            position: relative;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 600px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            object-fit: cover;
-            height: 500px;
-        }
-
-        .leaf-decoration {
-            position: absolute;
-            width: 100px;
-            opacity: 0.2;
-            z-index: -1;
+        @media (min-width: 768px) {
+            .hero-btns {
+                flex-direction: row;
+            }
         }
 
         /* Stats Bar */
@@ -416,12 +467,12 @@
 
         .dish-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         }
 
         .dish-img {
             height: 200px;
-            background-color: #eee;
+            background-color: #1a1a1a;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -489,15 +540,25 @@
         /* Promo Banner */
         .promo-banner {
             margin: 80px 5%;
-            padding: 50px;
+            padding: 30px; /* Reduced padding */
             background: var(--forest-green);
             border-radius: 24px;
             color: var(--white);
             display: flex;
+            flex-direction: column; /* Stack on mobile */
             justify-content: space-between;
             align-items: center;
+            text-align: center;
             position: relative;
             overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .promo-banner {
+                flex-direction: row;
+                text-align: left;
+                padding: 50px;
+            }
         }
 
         .promo-content {
@@ -505,18 +566,37 @@
             max-width: 500px;
             position: relative;
             z-index: 2;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .promo-content {
+                margin-bottom: 0;
+            }
         }
 
         .promo-banner h2 {
             color: var(--white);
             margin-bottom: 15px;
-            font-size: 2.5rem;
+            font-size: 2rem; /* Reduced */
+        }
+
+        @media (min-width: 768px) {
+            .promo-banner h2 {
+                font-size: 2.5rem;
+            }
         }
 
         .promo-banner p {
             color: rgba(255,255,255,0.9);
             margin-bottom: 0;
-            font-size: 1.1rem;
+            font-size: 1rem; /* Reduced */
+        }
+
+        @media (min-width: 768px) {
+            .promo-banner p {
+                font-size: 1.1rem;
+            }
         }
 
         .promo-action {
@@ -607,33 +687,40 @@
             padding: 8px 16px;
             border-radius: 20px;
             background: var(--white);
-            border: 1px solid #ddd;
+            border: 1px solid rgba(255,255,255,0.1);
             white-space: nowrap;
             color: var(--text-dark);
         }
 
         .tab-btn.active {
             background: var(--forest-green);
-            color: var(--white);
+            color: #ffffff;
             border-color: var(--forest-green);
         }
 
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
+            grid-template-columns: 1fr; /* Single column on mobile */
+            gap: 20px; /* Reduced gap */
             padding: 0 5%;
+        }
+
+        @media (min-width: 600px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 30px;
+            }
         }
 
         .menu-item {
             background: var(--white);
             border-radius: 16px;
-            border: 1px solid rgba(0,0,0,0.05);
+            border: var(--border);
             padding: 24px;
             display: flex;
             flex-direction: column;
             gap: 20px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            box-shadow: var(--shadow);
             transition: var(--transition);
         }
 
@@ -925,6 +1012,12 @@
             margin: 0 auto;
         }
 
+        @media (max-width: 768px) {
+            .order-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .order-type-toggle {
             display: flex;
             background: #eee;
@@ -943,7 +1036,7 @@
 
         .order-type-btn.active {
             background: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow);
             color: var(--forest-green);
         }
 
@@ -969,7 +1062,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            border-bottom: 1px solid #eee;
+            border-bottom: var(--border);
         }
 
         .cart-item-info h4 {
@@ -1033,7 +1126,7 @@
 
         .payment-btn {
             padding: 10px;
-            border: 1px solid #ddd;
+            border: var(--border);
             border-radius: 8px;
             background: var(--white);
             display: flex;
@@ -1045,7 +1138,7 @@
 
         .payment-btn.active {
             border-color: var(--forest-green);
-            background: rgba(44, 95, 45, 0.05);
+            background: rgba(212, 175, 55, 0.1);
             color: var(--forest-green);
         }
 
@@ -1208,11 +1301,11 @@
         .data-table th, .data-table td {
             padding: 12px 15px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
         .data-table th {
-            background: #f9f9f9;
+            background: rgba(255,255,255,0.05);
             font-weight: 600;
             color: var(--text-light);
         }
@@ -1241,9 +1334,9 @@
             font-weight: 600;
         }
 
-        .status-pending { background: #fff8e1; color: #f57f17; }
-        .status-preparing { background: #e3f2fd; color: #1565c0; }
-        .status-ready { background: #e8f5e9; color: #2e7d32; }
+        .status-pending { background: rgba(245, 127, 23, 0.2); color: #f57f17; }
+        .status-preparing { background: rgba(21, 101, 192, 0.2); color: #64b5f6; }
+        .status-ready { background: rgba(46, 125, 50, 0.2); color: #81c784; }
 
         /* Staff Dashboard */
         .staff-nav {
@@ -1311,9 +1404,9 @@
             font-weight: 600;
         }
 
-        .badge-high { background: #ffebee; color: #c62828; }
-        .badge-medium { background: #fff8e1; color: #f57f17; }
-        .badge-low { background: #e8f5e9; color: #2e7d32; }
+        .badge-high { background: rgba(198, 40, 40, 0.2); color: #ef5350; }
+        .badge-medium { background: rgba(245, 127, 23, 0.2); color: #f57f17; }
+        .badge-low { background: rgba(46, 125, 50, 0.2); color: #81c784; }
 
         .data-table-container {
             background: var(--white);
@@ -1427,68 +1520,13 @@
             width: 100%;
             height: 200px;
             object-fit: cover;
-            border-bottom: 1px solid #eee;
+            border-bottom: var(--border);
         }
 
         /* FAQ Styles */
-        .faq-item {
-            background: var(--white);
-            border-radius: var(--border-radius);
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-        .faq-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-        }
-        .faq-question {
-            font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--forest-green);
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.2rem;
-            padding: 5px 0;
-            transition: color 0.3s ease;
-        }
-        .faq-item:hover .faq-question {
-            color: var(--flame-orange);
-        }
-        .faq-question i {
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            color: var(--text-light);
-            line-height: 1.7;
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-        .faq-item.active {
-            border-left: 4px solid var(--flame-orange);
-            padding-left: 16px;
-        }
-        .faq-item.active .faq-answer {
-            max-height: 500px;
-            margin-top: 15px;
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .faq-item.active .fa-chevron-down {
-            transform: rotate(180deg);
-            color: var(--flame-orange);
-        }
 
         .back-to-top:hover {
-            background-color: #d67118;
+            background-color: #9a663b;
             transform: translateY(-5px);
         }
 
@@ -1545,13 +1583,6 @@
             }
             .hero-btns {
                 justify-content: center;
-            }
-            .hero-image {
-                justify-content: center;
-            }
-            .hero-image img {
-                max-width: 100%;
-                height: auto;
             }
             .form-container, .order-layout {
                 grid-template-columns: 1fr;
@@ -1746,10 +1777,7 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
                 <li><a href="#menu" class="nav-link" data-page="menu">Menu</a></li>
-                <li><a href="#gallery" class="nav-link" data-page="gallery">Gallery</a></li>
-                <li><a href="#reserve" class="nav-link" data-page="reserve">Reserve</a></li>
-                <li><a href="#faq" class="nav-link" data-page="faq">FAQ</a></li>
-                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                <li><a href="#reserve" class="nav-link" data-page="reserve">Visit Us</a></li>
             </ul>
             <div class="nav-actions">
                 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
@@ -1757,7 +1785,7 @@
                 </button>
                 <div class="cart-icon" onclick="navigateTo('order')">
                     <i class="fa-solid fa-bag-shopping"></i>
-                    <span class="cart-count" id="cart-count">0</span>
+                    <span class="cart-count" id="cart-count" style="display: none;">0</span>
                 </div>
                 <button class="btn btn-primary" onclick="navigateTo('order')">Order Now</button>
                 <div class="hamburger" id="hamburger">
@@ -1766,20 +1794,35 @@
             </div>
         </nav>
 
+        <script>
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        </script>
+
         <!-- Home Page -->
         <div id="page-home" class="page active">
             <section class="hero">
+                <video class="hero-video" autoplay loop muted playsinline>
+                    <source src="https://cdn.midjourney.com/video/db09d4a8-d398-44ba-95b1-9a387a287e4f/0.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
                 <div class="hero-content">
                     <span class="hero-subtitle">The Alpha1 Heritage</span>
                     <h1>Precision in Nature</h1>
                     <p>Experience the intersection of architectural precision and organic flavors. We source locally to serve globally, right in the heart of the capital.</p>
                     <div class="hero-btns">
                         <button class="btn btn-primary" onclick="navigateTo('menu')">Explore Menu <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></button>
-                        <button class="btn btn-outline" onclick="navigateTo('reserve')">Reserve a Table</button>
+                        <button class="btn btn-outline" style="color: white; border-color: white;" onclick="navigateTo('reserve')">Reserve a Table</button>
                     </div>
-                </div>
-                <div class="hero-image">
-                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior" referrerpolicy="no-referrer">
                 </div>
             </section>
 
@@ -1816,10 +1859,30 @@
                 <div class="container">
                     <h2>Scan to View Menu</h2>
                     <p style="margin-bottom: 30px; opacity: 0.8;">Scan this QR code to view our full menu on your phone.</p>
-                    <div id="qr-code-container" style="background: var(--white); padding: 20px; display: inline-block; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    <div id="qr-code-container" style="background: #ffffff; padding: 20px; display: inline-block; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
                         <img id="menu-qr-code" src="" alt="Menu QR Code" style="width: 200px; height: 200px;">
                     </div>
                     <p style="margin-top: 20px; font-weight: 500;">Alpha1 Cafe Digital Menu</p>
+                </div>
+            </section>
+
+            <!-- Gallery Section (Moved to Home) -->
+            <section class="gallery-section" style="padding: 80px 20px;">
+                <div class="section-header">
+                    <h2>Gallery</h2>
+                    <p>Visual taste of Alpha1</p>
+                </div>
+                
+                <div class="gallery-tabs" id="gallery-tabs">
+                    <button class="tab-btn active" data-filter="all">All</button>
+                    <button class="tab-btn" data-filter="food">Food</button>
+                    <button class="tab-btn" data-filter="space">Space</button>
+                    <button class="tab-btn" data-filter="events">Events</button>
+                    <button class="tab-btn" data-filter="team">Team</button>
+                </div>
+
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Populated by JS -->
                 </div>
             </section>
 
@@ -1863,26 +1926,6 @@
             </div>
 
             <div class="menu-grid" id="menu-grid">
-                <!-- Populated by JS -->
-            </div>
-        </div>
-
-        <!-- Gallery Page -->
-        <div id="page-gallery" class="page">
-            <div class="section-header" style="margin-top: 40px;">
-                <h2>Gallery</h2>
-                <p>Visual taste of Alpha1</p>
-            </div>
-            
-            <div class="gallery-tabs" id="gallery-tabs">
-                <button class="tab-btn active" data-filter="all">All</button>
-                <button class="tab-btn" data-filter="food">Food</button>
-                <button class="tab-btn" data-filter="space">Space</button>
-                <button class="tab-btn" data-filter="events">Events</button>
-                <button class="tab-btn" data-filter="team">Team</button>
-            </div>
-
-            <div class="gallery-grid" id="gallery-grid">
                 <!-- Populated by JS -->
             </div>
         </div>
@@ -2120,7 +2163,7 @@
                 <p>Track and view your past orders</p>
             </div>
             <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
-                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; background: var(--white); padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; background: var(--white); padding: 15px; border-radius: 8px; box-shadow: var(--shadow); border: var(--border);">
                     <div style="flex: 1; min-width: 200px;">
                         <label style="display: block; font-size: 0.85rem; color: var(--text-light); margin-bottom: 5px;">Date Range</label>
                         <div style="display: flex; gap: 10px;">
@@ -2147,124 +2190,6 @@
             </div>
         </div>
 
-        <!-- FAQ Page -->
-        <div id="page-faq" class="page">
-            <div class="section-header" style="margin-top: 40px;">
-                <h2>Frequently Asked Questions</h2>
-                <p>Everything you need to know about Alpha1 Cafe</p>
-            </div>
-            <div class="faq-container" style="max-width: 800px; margin: 0 auto; padding: 20px;">
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">What are your opening hours? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">We are open Monday to Friday from 8:00 AM to 10:00 PM, and weekends from 9:00 AM to 11:00 PM.</div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">Do you offer vegan or gluten-free options? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">Yes! We have a variety of vegan and gluten-free dishes. You can filter our menu by these tags, or ask your server for recommendations.</div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">Do I need to make a reservation? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">While walk-ins are always welcome, we highly recommend making a reservation for dinner and weekend brunches to ensure you get a table.</div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">Do you host private events? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">Absolutely. We have a private dining area that can accommodate up to 40 guests. Please contact us via the Contact page for more details.</div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">Where are you located? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">We are located at 123 Safari Ave, Kampala. You can find a map and directions on our Contact page.</div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">How can I log in to the admin dashboard? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">To log in to the admin dashboard, please use the "Admin Login" link in the footer. Access is restricted to authorized administrators only. If you are an administrator, please sign in with your credentials.</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact Page -->
-        <div id="page-contact" class="page">
-            <div class="section-header" style="margin-top: 40px;">
-                <h2>Get in Touch</h2>
-                <p>We'd love to hear from you</p>
-            </div>
-
-            <div class="form-container">
-                <div class="info-card" style="background: var(--white); color: var(--text-dark);">
-                    <h3 style="color: var(--forest-green);">Contact Information</h3>
-                    <div class="info-item">
-                        <i class="fa-solid fa-location-dot" style="color: var(--flame-orange);"></i>
-                        <div>
-                            <strong>Address</strong>
-                            <p>123 Safari Avenue, Kampala, Uganda</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-phone" style="color: var(--flame-orange);"></i>
-                        <div>
-                            <strong>Phone</strong>
-                            <p class="restaurant-phone">+256 700 123 456</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-envelope" style="color: var(--flame-orange);"></i>
-                        <div>
-                            <strong>Email</strong>
-                            <p class="restaurant-email">hello@alpha1cafe.com</p>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
-                        <h4 style="margin-bottom: 10px;">Chat with us</h4>
-                        <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; font-size: 0.9rem;">
-                            <p style="margin-bottom: 10px;"><strong>Alpha1Bot:</strong> Hi there! How can I help you today?</p>
-                            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                                <button class="tag" onclick="simulateChat('Hours')">Opening Hours?</button>
-                                <button class="tag" onclick="simulateChat('Location')">Where are you?</button>
-                                <button class="tag" onclick="simulateChat('Menu')">Vegan options?</button>
-                            </div>
-                            <p id="chat-response" style="margin-top: 10px; color: var(--forest-green); font-weight: 500; display: none;"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-card">
-                    <form id="contact-form">
-                        <div class="form-group">
-                            <label>Name</label>
-                            <input type="text" class="form-control" id="contact-name" required>
-                            <div class="error-message">Please enter your name</div>
-                        </div>
-                        <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" class="form-control" id="contact-email" required>
-                            <div class="error-message">Please enter a valid email</div>
-                        </div>
-                        <div class="form-group">
-                            <label>Subject</label>
-                            <input type="text" class="form-control" id="contact-subject" required>
-                            <div class="error-message">Please enter a subject</div>
-                        </div>
-                        <div class="form-group">
-                            <label>Message</label>
-                            <textarea class="form-control" id="contact-message" required></textarea>
-                            <div class="error-message">Please enter your message</div>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Map Section -->
-            <div class="map-container" style="margin-top: 40px; border-radius: 15px; overflow: hidden; height: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                <div id="contact-map" style="height: 100%; width: 100%;"></div>
-            </div>
-            <div style="text-align: center; margin-top: 20px;">
-                <a href="https://www.google.com/maps/dir/?api=1&destination=0.3123456789012345,32.58123456789012" target="_blank" class="btn btn-outline">
-                    <i class="fa-solid fa-directions" style="margin-right: 8px;"></i> Get Directions
-                </a>
-            </div>
-        </div>
-
         <!-- Footer -->
         <footer>
             <div class="footer-grid">
@@ -2284,8 +2209,7 @@
                     <ul class="footer-links">
                         <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
                         <li><a href="#menu" onclick="navigateTo('menu')">Our Menu</a></li>
-                        <li><a href="#reserve" onclick="navigateTo('reserve')">Reservations</a></li>
-                        <li><a href="#contact" onclick="navigateTo('contact')">Contact Us</a></li>
+                        <li><a href="#reserve" onclick="navigateTo('reserve')">Visit Us</a></li>
                         <li><a href="#" onclick="showStaffLogin()">Staff Login</a></li>
                         <li id="footer-admin-link"><a href="?admin=true">Admin Login</a></li>
                     </ul>
@@ -2302,7 +2226,7 @@
                     <h4>Contact</h4>
                     <ul class="footer-links">
                         <li><i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> 123 Safari Ave, Kampala</li>
-                        <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> <span class="restaurant-phone">+256 700 123 456</span></li>
+                        <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> <span class="restaurant-phone">+256 758230915</span></li>
                         <li><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> <span class="restaurant-email">hello@alpha1cafe.com</span></li>
                     </ul>
                 </div>
@@ -3060,9 +2984,9 @@ window.state = {
     orderType: 'Dine-in',
     paymentMethod: 'Cash',
     user: {
-        name: 'John Doe',
-        email: 'john@example.com',
-        phone: '+256 700 123 456',
+        name: '',
+        email: '',
+        phone: '',
         address: '123 Safari Ave, Kampala',
         loyaltyPoints: 125
     },
@@ -3086,7 +3010,7 @@ window.state = {
     settings: {
         restaurantName: 'Alpha1 Cafe',
         contactEmail: 'hello@alpha1cafe.com',
-        phoneNumber: '+256 700 123 456'
+        phoneNumber: '+256 758230915'
     }
 };
 const state = window.state;
@@ -3239,7 +3163,7 @@ function handleRouting() {
     }
 
     const hash = window.location.hash.replace('#', '') || 'home';
-    if (['home', 'menu', 'gallery', 'reserve', 'order', 'contact'].includes(hash)) {
+    if (['home', 'menu', 'reserve', 'order'].includes(hash)) {
         navigateTo(hash);
     } else {
         navigateTo('home');
@@ -3377,8 +3301,8 @@ function renderMyOrders() {
         if (order.status === 'Delivered') { statusColor = 'var(--forest-green)'; progress = 100; }
         
         return `
-        <div style="background: var(--white); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">
+        <div style="background: var(--white); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); border: var(--border);">
+            <div style="display: flex; justify-content: space-between; border-bottom: var(--border); padding-bottom: 10px; margin-bottom: 15px;">
                 <div>
                     <h3 style="margin-bottom: 5px; color: var(--forest-green);">Order #${order.id}</h3>
                     <small style="color: var(--text-light);">${new Date(order.date).toLocaleString()}</small>
@@ -3647,7 +3571,9 @@ function updateCartQty(cartItemId, delta) {
 function updateCartUI() {
     // Update count badge
     const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
-    document.getElementById('cart-count').textContent = count;
+    const badge = document.getElementById('cart-count');
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'flex' : 'none';
     
     // Update cart panel
     const container = document.getElementById('cart-items-container');
@@ -3951,19 +3877,25 @@ function renderAdminSettings() {
     `;
 }
 
-function saveSettings() {
+async function saveSettings() {
     const name = document.getElementById('settings-name').value;
     const email = document.getElementById('settings-email').value;
     const phone = document.getElementById('settings-phone').value;
     
-    state.settings = {
+    window.state.settings = {
         restaurantName: name,
         contactEmail: email,
         phoneNumber: phone
     };
     
     saveData();
-    showToast('Settings saved successfully!');
+    
+    try {
+        await window.setDoc(window.doc(window.db, 'settings', 'general'), window.state.settings);
+        showToast('Settings saved successfully!');
+    } catch (err) {
+        showToast('Failed to save settings: ' + err.message, 'error');
+    }
     
     // Update UI elements that use these settings
     document.querySelectorAll('.restaurant-name').forEach(el => el.textContent = name);
@@ -4111,10 +4043,10 @@ function viewOrderDetails(id) {
             <p><strong>Date:</strong> ${new Date(order.date).toLocaleString()}</p>
             <p><strong>Status:</strong> <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></p>
         </div>
-        <h4 style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Items</h4>
+        <h4 style="margin-bottom: 10px; border-bottom: var(--border); padding-bottom: 5px;">Items</h4>
         <div style="margin-bottom: 20px;">
             ${order.items.map(item => `
-                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #eee;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255,255,255,0.1);">
                     <div>
                         <div style="font-weight: 500;">${item.qty}x ${item.name}</div>
                         ${item.instructions ? `<div style="font-size: 0.85rem; color: var(--flame-orange); margin-top: 3px;">Note: ${item.instructions}</div>` : ''}
@@ -4330,7 +4262,7 @@ function renderProfile() {
     const userOrders = state.orders.filter(o => o.customerInfo === state.user.email || o.email === state.user.email);
     ordersContent.innerHTML = userOrders.length > 0 
         ? userOrders.map(o => `
-            <div class="order-item" style="border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; background: var(--white);">
+            <div class="order-item" style="border: var(--border); padding: 15px; margin-bottom: 10px; border-radius: 8px; background: var(--white);">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                     <strong>Order #${o.id}</strong>
                     <span class="tag" style="font-size: 0.7rem;">${o.status}</span>
@@ -4351,18 +4283,29 @@ function openEditProfileModal() {
     openModal('edit-profile-modal');
 }
 
-document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
+document.getElementById('edit-profile-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!validateForm('edit-profile-form')) return;
-
-    state.user.name = document.getElementById('edit-profile-name').value;
-    state.user.phone = document.getElementById('edit-profile-phone').value;
-    state.user.address = document.getElementById('edit-profile-address').value;
+    
+    window.state.user.name = document.getElementById('edit-profile-name').value;
+    window.state.user.phone = document.getElementById('edit-profile-phone').value;
+    window.state.user.address = document.getElementById('edit-profile-address').value;
     
     saveData();
+    
+    try {
+        await window.setDoc(window.doc(window.db, 'users', window.state.user.uid), {
+            name: window.state.user.name,
+            phone: window.state.user.phone,
+            address: window.state.user.address
+        }, { merge: true });
+        showToast('Profile updated successfully!');
+    } catch (err) {
+        showToast('Failed to update profile: ' + err.message, 'error');
+    }
+    
     renderProfile();
     closeModal('edit-profile-modal');
-    showToast('Profile updated successfully!');
 });
 
 function validateForm(formId) {
@@ -4702,18 +4645,6 @@ function setupEventListeners() {
 
     // Newsletter Form removed in favor of promo code banner
 
-    // Contact Form
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!validateForm('contact-form')) return;
-            
-            e.target.reset();
-            showToast('Message sent successfully! We will get back to you soon.');
-        });
-    }
-
     // Order Type Toggle
     const typeBtns = document.querySelectorAll('.order-type-btn');
     typeBtns.forEach(btn => {
@@ -4821,19 +4752,27 @@ function setupEventListeners() {
         showToast('Staff member added successfully!');
     });
 
-    document.getElementById('admin-promo-form').addEventListener('submit', (e) => {
+    document.getElementById('admin-promo-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const code = document.getElementById('promo-code').value.toUpperCase();
         const value = parseInt(document.getElementById('promo-value').value);
         const type = document.getElementById('promo-type').value;
         
-        if (state.promos.find(p => p.code === code)) {
+        if (window.state.promos.find(p => p.code === code)) {
             showToast('Promo code already exists!', 'error');
             return;
         }
         
-        state.promos.unshift({ code, value, type });
+        window.state.promos.unshift({ code, value, type });
         saveData();
+        
+        try {
+            await window.setDoc(window.doc(window.db, 'promos', code), { code, value, type });
+            showToast('Promo added successfully!');
+        } catch (err) {
+            showToast('Failed to add promo: ' + err.message, 'error');
+        }
+        
         renderAdminPromos();
         document.getElementById('admin-promo-form').reset();
         showToast('Promo code added successfully!');
@@ -4875,13 +4814,8 @@ function setupEventListeners() {
                 ]
             };
 
-            const contactMapEl = document.getElementById("contact-map");
             const reserveMapEl = document.getElementById("reserve-map");
 
-            if (contactMapEl) {
-                const contactMap = new google.maps.Map(contactMapEl, mapOptions);
-                new google.maps.Marker({ position: location, map: contactMap, title: "Alpha1 Cafe" });
-            }
             if (reserveMapEl) {
                 const reserveMap = new google.maps.Map(reserveMapEl, mapOptions);
                 new google.maps.Marker({ position: location, map: reserveMap, title: "Alpha1 Cafe" });
@@ -5238,7 +5172,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const grid = document.getElementById('reviews-grid');
             if (!grid) return;
             grid.innerHTML = state.reviews.map(r => `
-                <div class="review-card" style="background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div class="review-card" style="background: var(--white); padding: 25px; border-radius: 15px; box-shadow: var(--shadow); border: var(--border);">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
                         <h4 style="color: var(--forest-green);">${r.name}</h4>
                         <div style="color: #f1c40f;">
@@ -5321,16 +5255,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderNav();
             } catch (error) {
                 showToast('Failed to create account: ' + error.message, 'error');
-            }
-        }
-
-        function toggleFAQ(element) {
-            const isActive = element.classList.contains('active');
-            document.querySelectorAll('.faq-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (!isActive) {
-                element.classList.add('active');
             }
         }
 
@@ -5524,7 +5448,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h4 style="margin-bottom: 15px;">Available Rewards</h4>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     ${rewards.map(r => `
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #eee; border-radius: 8px; ${points >= r.points ? 'border-color: var(--forest-green); background: #f0fff0;' : 'opacity: 0.6;'}">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border: var(--border); border-radius: 8px; ${points >= r.points ? 'border-color: var(--forest-green); background: rgba(212, 175, 55, 0.1);' : 'opacity: 0.6;'}">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <i class="fa-solid ${r.icon}" style="color: var(--forest-green);"></i>
                                 <span>${r.reward}</span>
@@ -5735,11 +5659,8 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.innerHTML = `
                 <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
                 <li><a href="#menu" class="nav-link" data-page="menu">Menu</a></li>
-                <li><a href="#gallery" class="nav-link" data-page="gallery">Gallery</a></li>
-                <li><a href="#reserve" class="nav-link" data-page="reserve">Reserve</a></li>
+                <li><a href="#reserve" class="nav-link" data-page="reserve">Visit Us</a></li>
                 ${authLinks}
-                <li><a href="#faq" class="nav-link" data-page="faq">FAQ</a></li>
-                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
             `;
             
             // Re-apply active class
@@ -5767,6 +5688,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!state.user) return;
             const q = window.query(window.collection(window.db, 'orders'), window.where('customerInfo', '==', state.user.email));
             window.onSnapshot(q, (snapshot) => {
+                console.log('Order snapshot received');
                 let updated = false;
                 snapshot.docChanges().forEach((change) => {
                     const order = change.doc.data();
@@ -5788,6 +5710,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (updated && document.getElementById('page-my-orders').classList.contains('active')) {
                     renderMyOrders();
                 }
+            }, (error) => {
+                console.error('Order snapshot error:', error);
             });
             
             // Also listen for user profile updates (loyalty points)
@@ -5886,6 +5810,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!state.user || state.user.role !== 'admin') return;
             const q = window.query(window.collection(window.db, 'orders'));
             window.onSnapshot(q, (snapshot) => {
+                console.log('Admin order snapshot received');
                 let updated = false;
                 snapshot.docChanges().forEach((change) => {
                     const order = change.doc.data();
@@ -5913,6 +5838,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (elOrders) elOrders.innerText = totalOrders;
                     if (elRevenue) elRevenue.innerText = formatMoney(totalRevenue);
                 }
+            }, (error) => {
+                console.error('Admin order snapshot error:', error);
             });
         };
 
@@ -5920,6 +5847,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!state.user || state.user.role !== 'admin') return;
             const q = window.query(window.collection(window.db, 'users'));
             window.onSnapshot(q, (snapshot) => {
+                console.log('Admin users snapshot received');
                 let updated = false;
                 snapshot.docChanges().forEach((change) => {
                     const user = change.doc.data();
@@ -5952,6 +5880,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const elUsers = document.getElementById('stat-users');
                     if (elUsers) elUsers.innerText = state.users.length;
                 }
+            }, (error) => {
+                console.error('Admin users snapshot error:', error);
             });
         };
 
@@ -5962,7 +5892,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             if (!apiKey || apiKey === 'YOUR_GOOGLE_MAPS_API_KEY') {
                 console.warn("Google Maps API Key is missing or invalid. Please set VITE_GOOGLE_MAPS_API_KEY in your environment.");
-                const mapPlaceholders = ['contact-map', 'reserve-map'];
+                const mapPlaceholders = ['reserve-map'];
                 mapPlaceholders.forEach(id => {
                     const el = document.getElementById(id);
                     if (el) {
